@@ -1,0 +1,14 @@
+{
+  "servers": {
+    "ql-mcp": {
+      "type": "stdio",
+      "command": "/usr/local/bin/node",
+      "args": ["/home/suiren/codeql-development-mcp-server/server/dist/codeql-development-mcp-server.js"],
+      "env": {
+        "CODEQL_PATH": "/usr/local/codeql/codeql",
+        "CODEQL_MCP_TMP_DIR": "/home/suiren/.cache/codeql-development-mcp",
+        "TRANSPORT_MODE": "stdio"
+      }
+    }
+  }
+}

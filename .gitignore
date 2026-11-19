@@ -11,4 +11,10 @@ databases/
 *.qlo
 *.qlx
 .cache/
-
+cache/
+history/
+frozen/
+freeze.json
+regression/
+cases/
+evidence/

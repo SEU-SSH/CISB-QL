@@ -1,0 +1,481 @@
+{
+  "unique_files": 14,
+  "samples": [
+    {
+      "file": "sources/1aecfd428e5e-sample.cpp",
+      "sha256": "1aecfd428e5e9fff2b036509b72e12f97f5cb9f633bd5b681857b3bb3f840b45",
+      "sources": [
+        "fixtures/cpp/sample.cpp",
+        "runs/E3-r2-5spec-20260917T085049.069920Z/source.tar.gz!qlcoder-cpp-lite/fixtures/cpp/sample.cpp",
+        "runs/e3-freeze-20260911.tar.gz!fixtures/cpp/sample.cpp",
+        "runs/e3-r2-validation/source.tar.gz!qlcoder-cpp-lite/fixtures/cpp/sample.cpp"
+      ]
+    },
+    {
+      "file": "sources/367a672c5473-H-N1.c",
+      "sha256": "367a672c547396c4ef424742dd3acf0dfca5d571cbc7a67e72b4d4c5d3364ed0",
+      "sources": [
+        "bnf_experiment/cache/oracles/cf4470445f38f644e9a0629eedc49c169593af7103b0b45e1248dc1fe9ebbd01/database/src.zip!home/suiren/qlcoder-cpp-lite/bnf_experiment/cache/oracles/cf4470445f38f644e9a0629eedc49c169593af7103b0b45e1248dc1fe9ebbd01/source/H-N1.c",
+        "bnf_experiment/cache/oracles/cf4470445f38f644e9a0629eedc49c169593af7103b0b45e1248dc1fe9ebbd01/source/H-N1.c",
+        "bnf_experiment/runs/rule-remaining-20261111-01/b-8/pilot/samples/H-N1.c"
+      ],
+      "labels": [
+        {
+          "label": {
+            "id": "H-N1",
+            "split": "holdout",
+            "expected_match": false,
+            "scope_status": "in_scope",
+            "check": "固定类型 sizeof 中未求值的解引用",
+            "oracle": "pilot/samples/H-N1.c",
+            "filename": "H-N1.c",
+            "source_sha256": "367a672c547396c4ef424742dd3acf0dfca5d571cbc7a67e72b4d4c5d3364ed0",
+            "expected_pairs": [],
+            "expected_lines": [],
+            "build_flags": [
+              "-O0",
+              "-c"
+            ]
+          },
+          "sources": [
+            "bnf_experiment/runs/rule-remaining-20261111-01/b-8/pilot/samples.json"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sources/36c8cb7df832-H-N2.c",
+      "sha256": "36c8cb7df83211e172dc98ed8b9131a5b5c30c6eb777450fc9c0729be432c772",
+      "sources": [
+        "bnf_experiment/cache/oracles/98319cc6bef0d92a50e7d4db945f39012b986df820810eb42391fef019b75313/database/src.zip!home/suiren/qlcoder-cpp-lite/bnf_experiment/cache/oracles/98319cc6bef0d92a50e7d4db945f39012b986df820810eb42391fef019b75313/source/H-N2.c",
+        "bnf_experiment/cache/oracles/98319cc6bef0d92a50e7d4db945f39012b986df820810eb42391fef019b75313/source/H-N2.c",
+        "bnf_experiment/runs/rule-remaining-20261111-01/b-8/pilot/samples/H-N2.c"
+      ],
+      "labels": [
+        {
+          "label": {
+            "id": "H-N2",
+            "split": "holdout",
+            "expected_match": false,
+            "scope_status": "in_scope",
+            "check": "重赋值后检查另一值，C2 不成立",
+            "oracle": "pilot/samples/H-N2.c",
+            "filename": "H-N2.c",
+            "source_sha256": "36c8cb7df83211e172dc98ed8b9131a5b5c30c6eb777450fc9c0729be432c772",
+            "expected_pairs": [],
+            "expected_lines": [],
+            "build_flags": [
+              "-O0",
+              "-c"
+            ]
+          },
+          "sources": [
+            "bnf_experiment/runs/rule-remaining-20261111-01/b-8/pilot/samples.json"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sources/4b837e34ecb4-H-N2.c",
+      "sha256": "4b837e34ecb432d9dbb841ae8d24fdc58fd33285203081d13d314d3979ab787e",
+      "sources": [
+        "bnf_experiment/cache/oracles/e78d9d428828036bc18c52ba105317017bddff4bb12f0fc5878e3de38938f8f5/database/src.zip!home/suiren/qlcoder-cpp-lite/bnf_experiment/cache/oracles/e78d9d428828036bc18c52ba105317017bddff4bb12f0fc5878e3de38938f8f5/source/H-N2.c",
+        "bnf_experiment/cache/oracles/e78d9d428828036bc18c52ba105317017bddff4bb12f0fc5878e3de38938f8f5/source/H-N2.c",
+        "bnf_experiment/runs/rule-remaining-20261111-01/l-8/pilot/samples/H-N2.c"
+      ],
+      "labels": [
+        {
+          "label": {
+            "id": "H-N2",
+            "split": "holdout",
+            "expected_match": false,
+            "scope_status": "in_scope",
+            "check": "掩码将实际移位量限制到合法范围",
+            "oracle": "pilot/samples/H-N2.c",
+            "filename": "H-N2.c",
+            "source_sha256": "4b837e34ecb432d9dbb841ae8d24fdc58fd33285203081d13d314d3979ab787e",
+            "expected_pairs": [],
+            "expected_lines": [],
+            "build_flags": [
+              "-O0",
+              "-c"
+            ]
+          },
+          "sources": [
+            "bnf_experiment/runs/rule-remaining-20261111-01/l-8/pilot/samples.json"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sources/4bfd80eaa843-H-P2.c",
+      "sha256": "4bfd80eaa843e842bc6a96127bbf572ae40f026337395df4abcb424e9d65f46b",
+      "sources": [
+        "bnf_experiment/cache/oracles/dcc2fb44ba05763957670684f65d77f961690926db7b77b349945bca3930fe1c/database/src.zip!home/suiren/qlcoder-cpp-lite/bnf_experiment/cache/oracles/dcc2fb44ba05763957670684f65d77f961690926db7b77b349945bca3930fe1c/source/H-P2.c",
+        "bnf_experiment/cache/oracles/dcc2fb44ba05763957670684f65d77f961690926db7b77b349945bca3930fe1c/source/H-P2.c",
+        "bnf_experiment/runs/rule-remaining-20261111-01/b-8/pilot/samples/H-P2.c"
+      ],
+      "labels": [
+        {
+          "label": {
+            "id": "H-P2",
+            "split": "holdout",
+            "expected_match": true,
+            "scope_status": "in_scope",
+            "check": "重命名、下标访问和反向比较",
+            "oracle": "pilot/samples/H-P2.c",
+            "filename": "H-P2.c",
+            "source_sha256": "4bfd80eaa843e842bc6a96127bbf572ae40f026337395df4abcb424e9d65f46b",
+            "expected_pairs": [
+              {
+                "write": {
+                  "start_line": 3,
+                  "start_column": 7,
+                  "end_line": 3,
+                  "end_column": 14
+                },
+                "obj": {
+                  "start_line": 2,
+                  "start_column": 15,
+                  "end_line": 2,
+                  "end_column": 20
+                }
+              }
+            ],
+            "expected_lines": [
+              3
+            ],
+            "build_flags": [
+              "-O0",
+              "-c"
+            ]
+          },
+          "sources": [
+            "bnf_experiment/runs/rule-remaining-20261111-01/b-8/pilot/samples.json"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sources/71404262a51d-integer-relay.c",
+      "sha256": "71404262a51df1844c4469011e7dedd45e7f1300a75a2ce5215dea5d9c201447",
+      "sources": [
+        "bnf_experiment/cache/pilot-b6/oracles/70bb1f41ea2e40749fa630a0e97375fa9d644e674ad5722456b0894b8a732085/database/src.zip!home/suiren/qlcoder-cpp-lite/bnf_experiment/cache/pilot-b6/oracles/70bb1f41ea2e40749fa630a0e97375fa9d644e674ad5722456b0894b8a732085/source/integer-relay.c",
+        "bnf_experiment/cache/pilot-b6/oracles/70bb1f41ea2e40749fa630a0e97375fa9d644e674ad5722456b0894b8a732085/source/integer-relay.c",
+        "bnf_experiment/runs/rule-b6-20261110-185100/audit/integer-relay.c"
+      ],
+      "labels": [
+        {
+          "label": {
+            "id": "integer-relay",
+            "oracle": "audit/integer-relay.c",
+            "filename": "integer-relay.c",
+            "source_sha256": "71404262a51df1844c4469011e7dedd45e7f1300a75a2ce5215dea5d9c201447",
+            "build_flags": [
+              "-O0",
+              "-c"
+            ],
+            "classification": "out_of_scope",
+            "expectation": "no_formal_positive_or_negative_label",
+            "expected_match": null,
+            "expected_lines": [],
+            "created_at": "2026-11-10T20:58:34.946637+08:00",
+            "origin": "posthoc_after_observing_generated_candidates",
+            "feedback_to_model": false,
+            "excluded_from_formal_evaluations": true
+          },
+          "sources": [
+            "bnf_experiment/runs/rule-b6-20261110-185100/audit/integer-relay.manifest.json"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sources/7fc42019a3f6-H-P1.c",
+      "sha256": "7fc42019a3f67a6481d1100560dbeae3fee1b34d1a40828fd47838d63a843522",
+      "sources": [
+        "bnf_experiment/cache/oracles/8aec6cb855b02018c6d7e75fbd2ff8f29684ace266b8d29f64eab5be45faa9ca/database/src.zip!home/suiren/qlcoder-cpp-lite/bnf_experiment/cache/oracles/8aec6cb855b02018c6d7e75fbd2ff8f29684ace266b8d29f64eab5be45faa9ca/source/H-P1.c",
+        "bnf_experiment/cache/oracles/8aec6cb855b02018c6d7e75fbd2ff8f29684ace266b8d29f64eab5be45faa9ca/source/H-P1.c",
+        "bnf_experiment/runs/rule-remaining-20261111-01/l-8/pilot/samples/H-P1.c"
+      ],
+      "labels": [
+        {
+          "label": {
+            "id": "H-P1",
+            "split": "holdout",
+            "expected_match": true,
+            "scope_status": "in_scope",
+            "check": "只有上界保护，仍允许负移位量",
+            "oracle": "pilot/samples/H-P1.c",
+            "filename": "H-P1.c",
+            "source_sha256": "7fc42019a3f67a6481d1100560dbeae3fee1b34d1a40828fd47838d63a843522",
+            "expected_pairs": [
+              {
+                "write": {
+                  "start_line": 3,
+                  "start_column": 14,
+                  "end_line": 3,
+                  "end_column": 23
+                },
+                "obj": {
+                  "start_line": 4,
+                  "start_column": 10,
+                  "end_line": 4,
+                  "end_column": 18
+                }
+              }
+            ],
+            "expected_lines": [
+              3
+            ],
+            "build_flags": [
+              "-O0",
+              "-c"
+            ]
+          },
+          "sources": [
+            "bnf_experiment/runs/rule-remaining-20261111-01/l-8/pilot/samples.json"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sources/81a2a2597779-H-P1.c",
+      "sha256": "81a2a2597779a537baecd2b2fd5a0b6144c18b9735570cf4869c48d29d6f31cc",
+      "sources": [
+        "bnf_experiment/cache/oracles/67dfc0112f12f5e4d592d28f3e2c71dae6e67bfb985af8818b3800d73c950b0c/database/src.zip!home/suiren/qlcoder-cpp-lite/bnf_experiment/cache/oracles/67dfc0112f12f5e4d592d28f3e2c71dae6e67bfb985af8818b3800d73c950b0c/source/H-P1.c",
+        "bnf_experiment/cache/oracles/67dfc0112f12f5e4d592d28f3e2c71dae6e67bfb985af8818b3800d73c950b0c/source/H-P1.c",
+        "bnf_experiment/runs/rule-remaining-20261111-01/b-8/pilot/samples/H-P1.c"
+      ],
+      "labels": [
+        {
+          "label": {
+            "id": "H-P1",
+            "split": "holdout",
+            "expected_match": true,
+            "scope_status": "in_scope",
+            "check": "局部值及等零比较组合",
+            "oracle": "pilot/samples/H-P1.c",
+            "filename": "H-P1.c",
+            "source_sha256": "81a2a2597779a537baecd2b2fd5a0b6144c18b9735570cf4869c48d29d6f31cc",
+            "expected_pairs": [
+              {
+                "write": {
+                  "start_line": 4,
+                  "start_column": 7,
+                  "end_line": 4,
+                  "end_column": 15
+                },
+                "obj": {
+                  "start_line": 3,
+                  "start_column": 15,
+                  "end_line": 3,
+                  "end_column": 20
+                }
+              }
+            ],
+            "expected_lines": [
+              4
+            ],
+            "build_flags": [
+              "-O0",
+              "-c"
+            ]
+          },
+          "sources": [
+            "bnf_experiment/runs/rule-remaining-20261111-01/b-8/pilot/samples.json"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sources/b79aba3a828f-sample.c",
+      "sha256": "b79aba3a828fd20edf34a6ff799c7c1d1733351125f74e75ca482b7fe0433b74",
+      "sources": [
+        "fixtures/c/sample.c",
+        "runs/E3-r2-5spec-20260917T085049.069920Z/source.tar.gz!qlcoder-cpp-lite/fixtures/c/sample.c",
+        "runs/e3-freeze-20260911.tar.gz!fixtures/c/sample.c",
+        "runs/e3-r2-validation/source.tar.gz!qlcoder-cpp-lite/fixtures/c/sample.c"
+      ]
+    },
+    {
+      "file": "sources/b98e9b847f2e-D-N1.c",
+      "sha256": "b98e9b847f2e72867d9544dfa02d5a096261a87beac56e5f9f9231069518eb72",
+      "sources": [
+        "bnf_experiment/cache/oracles/461ec9ef9225386fc3855c0a5a2513d41e7fb84517080540bf41c09e9b274c30/database/src.zip!home/suiren/qlcoder-cpp-lite/bnf_experiment/cache/oracles/461ec9ef9225386fc3855c0a5a2513d41e7fb84517080540bf41c09e9b274c30/source/D-N1.c",
+        "bnf_experiment/cache/oracles/461ec9ef9225386fc3855c0a5a2513d41e7fb84517080540bf41c09e9b274c30/source/D-N1.c",
+        "bnf_experiment/runs/rule-remaining-20261111-01/l-8/pilot/samples/D-N1.c"
+      ],
+      "labels": [
+        {
+          "label": {
+            "id": "D-N1",
+            "split": "dev",
+            "expected_match": false,
+            "scope_status": "in_scope",
+            "check": "事前上下界保护，C4 不成立（提取目标 int=32 位）",
+            "oracle": "pilot/samples/D-N1.c",
+            "filename": "D-N1.c",
+            "source_sha256": "b98e9b847f2e72867d9544dfa02d5a096261a87beac56e5f9f9231069518eb72",
+            "expected_pairs": [],
+            "expected_lines": [],
+            "build_flags": [
+              "-O0",
+              "-c"
+            ]
+          },
+          "sources": [
+            "bnf_experiment/runs/rule-remaining-20261111-01/l-8/pilot/samples.json"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sources/f4d0034ec7b2-initialization-boundary.c",
+      "sha256": "f4d0034ec7b263f60034306046581a9632b39259a65f08c6706f3073435178cd",
+      "sources": [
+        "bnf_experiment/cache/pilot-b6/oracles/48ec38ef47a67d48affd894aa9c6947cf7464f3275df5fd68f22c69c0eed79fb/database/src.zip!home/suiren/qlcoder-cpp-lite/bnf_experiment/cache/pilot-b6/oracles/48ec38ef47a67d48affd894aa9c6947cf7464f3275df5fd68f22c69c0eed79fb/source/initialization-boundary.c",
+        "bnf_experiment/cache/pilot-b6/oracles/48ec38ef47a67d48affd894aa9c6947cf7464f3275df5fd68f22c69c0eed79fb/source/initialization-boundary.c",
+        "bnf_experiment/runs/rule-b6-20261110-185100/audit/initialization-boundary.c"
+      ],
+      "labels": [
+        {
+          "label": {
+            "id": "initialization-boundary",
+            "oracle": "audit/initialization-boundary.c",
+            "filename": "initialization-boundary.c",
+            "source_sha256": "f4d0034ec7b263f60034306046581a9632b39259a65f08c6706f3073435178cd",
+            "build_flags": [
+              "-O0",
+              "-c"
+            ],
+            "classification": "core_negative",
+            "expectation": "zero_rows_before_initialization_completes",
+            "expected_match": false,
+            "expected_lines": [],
+            "created_at": "2026-11-10T20:58:34.946637+08:00",
+            "origin": "posthoc_after_observing_generated_candidates",
+            "feedback_to_model": false,
+            "excluded_from_formal_evaluations": true
+          },
+          "sources": [
+            "bnf_experiment/runs/rule-b6-20261110-185100/audit/initialization-boundary.manifest.json"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sources/f652f87e57c2-H-N1.c",
+      "sha256": "f652f87e57c24cbacdefdbf7d64d13510b630f9574c948c570c4d9a28a4a30de",
+      "sources": [
+        "bnf_experiment/cache/oracles/8294377d43e682fe6e6332c626aba88d5dec2e5d7f4ffd9763a651c6916db38f/database/src.zip!home/suiren/qlcoder-cpp-lite/bnf_experiment/cache/oracles/8294377d43e682fe6e6332c626aba88d5dec2e5d7f4ffd9763a651c6916db38f/source/H-N1.c",
+        "bnf_experiment/cache/oracles/8294377d43e682fe6e6332c626aba88d5dec2e5d7f4ffd9763a651c6916db38f/source/H-N1.c",
+        "bnf_experiment/runs/rule-remaining-20261111-01/l-8/pilot/samples/H-N1.c"
+      ],
+      "labels": [
+        {
+          "label": {
+            "id": "H-N1",
+            "split": "holdout",
+            "expected_match": false,
+            "scope_status": "in_scope",
+            "check": "无符号类型保证下界，显式保护上界",
+            "oracle": "pilot/samples/H-N1.c",
+            "filename": "H-N1.c",
+            "source_sha256": "f652f87e57c24cbacdefdbf7d64d13510b630f9574c948c570c4d9a28a4a30de",
+            "expected_pairs": [],
+            "expected_lines": [],
+            "build_flags": [
+              "-O0",
+              "-c"
+            ]
+          },
+          "sources": [
+            "bnf_experiment/runs/rule-remaining-20261111-01/l-8/pilot/samples.json"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sources/f7acffd71c78-H-P2.c",
+      "sha256": "f7acffd71c7873eccb7c7e1ceb7d6e3ff3b52a1c1236a1984ceb93ec1469732e",
+      "sources": [
+        "bnf_experiment/cache/oracles/8c2306f748854b528bc204fbc4bc7348c7b70bc546969c256755fccb6415fc0f/database/src.zip!home/suiren/qlcoder-cpp-lite/bnf_experiment/cache/oracles/8c2306f748854b528bc204fbc4bc7348c7b70bc546969c256755fccb6415fc0f/source/H-P2.c",
+        "bnf_experiment/cache/oracles/8c2306f748854b528bc204fbc4bc7348c7b70bc546969c256755fccb6415fc0f/source/H-P2.c",
+        "bnf_experiment/runs/rule-remaining-20261111-01/l-8/pilot/samples/H-P2.c"
+      ],
+      "labels": [
+        {
+          "label": {
+            "id": "H-P2",
+            "split": "holdout",
+            "expected_match": true,
+            "scope_status": "in_scope",
+            "check": "结果副本及非零比较组合",
+            "oracle": "pilot/samples/H-P2.c",
+            "filename": "H-P2.c",
+            "source_sha256": "f7acffd71c7873eccb7c7e1ceb7d6e3ff3b52a1c1236a1984ceb93ec1469732e",
+            "expected_pairs": [
+              {
+                "write": {
+                  "start_line": 2,
+                  "start_column": 19,
+                  "end_line": 2,
+                  "end_column": 29
+                },
+                "obj": {
+                  "start_line": 4,
+                  "start_column": 10,
+                  "end_line": 4,
+                  "end_column": 19
+                }
+              }
+            ],
+            "expected_lines": [
+              2
+            ],
+            "build_flags": [
+              "-O0",
+              "-c"
+            ]
+          },
+          "sources": [
+            "bnf_experiment/runs/rule-remaining-20261111-01/l-8/pilot/samples.json"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sources/ff72c0147d65-D-N1.c",
+      "sha256": "ff72c0147d658f6f8a25b34b969c94c86230964c6380a320be277a633122f768",
+      "sources": [
+        "bnf_experiment/cache/oracles/c16ea766effc6fadc0a5f00044f3fff8822a24f2742a2da744a9f54f70459a30/database/src.zip!home/suiren/qlcoder-cpp-lite/bnf_experiment/cache/oracles/c16ea766effc6fadc0a5f00044f3fff8822a24f2742a2da744a9f54f70459a30/source/D-N1.c",
+        "bnf_experiment/cache/oracles/c16ea766effc6fadc0a5f00044f3fff8822a24f2742a2da744a9f54f70459a30/source/D-N1.c",
+        "bnf_experiment/runs/rule-remaining-20261111-01/b-8/pilot/samples/D-N1.c"
+      ],
+      "labels": [
+        {
+          "label": {
+            "id": "D-N1",
+            "split": "dev",
+            "expected_match": false,
+            "scope_status": "in_scope",
+            "check": "保护在解引用前，没有后置空检查",
+            "oracle": "pilot/samples/D-N1.c",
+            "filename": "D-N1.c",
+            "source_sha256": "ff72c0147d658f6f8a25b34b969c94c86230964c6380a320be277a633122f768",
+            "expected_pairs": [],
+            "expected_lines": [],
+            "build_flags": [
+              "-O0",
+              "-c"
+            ]
+          },
+          "sources": [
+            "bnf_experiment/runs/rule-remaining-20261111-01/b-8/pilot/samples.json"
+          ]
+        }
+      ]
+    }
+  ]
+}

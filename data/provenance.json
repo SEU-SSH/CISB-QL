@@ -1,0 +1,496 @@
+{
+  "imported_at": "2026-10-22T22:00:02.946339+08:00",
+  "files": [
+    {
+      "source": "/home/suiren/cisb-llm/datasets/bug_reports.json",
+      "archived": "data/raw/bug_reports.json",
+      "sha256": "0613e4c43cad65b0fb8bd95ca06ca87c6238e7cd38f658e4aae648977b75c5f7",
+      "bytes": 4481459
+    },
+    {
+      "source": "/home/suiren/cisb-llm/datasets/commits_until2020.json",
+      "archived": "data/raw/commits_until2020.json",
+      "sha256": "03e3ab346ed7b8044a4dfa0170fcb981978a0d6c1fb8af0cb644f5f92aa2553f",
+      "bytes": 9831756
+    },
+    {
+      "source": "/home/suiren/cisb-llm/datasets/commits_since2021.json",
+      "archived": "data/raw/commits_since2021.json",
+      "sha256": "d3f38229d9624e301c8961593659167f55e9c305d2a44fc0cf14790e56ab0a0b",
+      "bytes": 7813576
+    },
+    {
+      "source": "/home/suiren/cisb-llm/datasets/commits_formal_spec_supplement.json",
+      "archived": "data/raw/commits_formal_spec_supplement.json",
+      "sha256": "b151ff6856bb54f71e32ab01a3cdfbb23226d9679b28873773d5ed8f32bdce6c",
+      "bytes": 4629
+    },
+    {
+      "source": "/home/suiren/cisb-llm/datasets/llvm_issues_part1.json",
+      "archived": "data/raw/llvm_issues_part1.json",
+      "sha256": "e7d9e6bf7279ef81ca0f88e32cf78b38e55a8c43f81c1f43bd0010d4af7fe881",
+      "bytes": 858175
+    },
+    {
+      "source": "/home/suiren/cisb-llm/datasets/llvm_issues_part2.json",
+      "archived": "data/raw/llvm_issues_part2.json",
+      "sha256": "74afa40bdf780e063735096c54ae76ca470227317571dee9e8d8aebefa454470",
+      "bytes": 1101333
+    },
+    {
+      "source": "/home/suiren/cisb-llm/datasets/llvm_issues_part3.json",
+      "archived": "data/raw/llvm_issues_part3.json",
+      "sha256": "2f30dfe2fd8bfed8068b7e6fe039f5ffa518ed0b8e9553ffdbd644bfe65a47fa",
+      "bytes": 238004
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/dataset/CISB-dataset-detailed-info-update.csv",
+      "archived": "data/dataset-info.csv",
+      "sha256": "944360ff9cadb8779d95a3d93d9e63eec6be870a29ead5e3f68650a02883117b",
+      "bytes": 24302
+    },
+    {
+      "source": "/home/suiren/spec-ql/b-6/b-6.c",
+      "archived": "data/oracles/b-6/default.c",
+      "sha256": "7d8d954e2aa94efd2a486c4df3b14cef769728efbf22b5839f158ebd8c6660d4",
+      "bytes": 526
+    },
+    {
+      "source": "/home/suiren/spec-ql/b-21/b-21.c",
+      "archived": "data/oracles/b-21/original.c",
+      "sha256": "229aaa9d6784c4264a68f297d6b8f0e63c6ca33b5a13066aa60ba1c1f5189c91",
+      "bytes": 656
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-21.c",
+      "archived": "data/oracles/b-21/dataset.c",
+      "sha256": "9b91db6482b5b728c66fc01b43f4f9e5ca3ae72d903baaa3303abb6d81e12e74",
+      "bytes": 849
+    },
+    {
+      "source": "/home/suiren/qlcoder-cpp-lite/runs/formal-ql-20261022-01/kernel__12051b318bc3ce5b42d6d786191008284b067d83/input.json",
+      "archived": "archives/round-20261022/kernel__12051b318bc3ce5b42d6d786191008284b067d83/input.json",
+      "sha256": "0fc54056bb5ad8136b5a562c4e03854fa33f6fcd1f29b9d46009d36d6260e65d",
+      "bytes": 9406
+    },
+    {
+      "source": "/home/suiren/qlcoder-cpp-lite/runs/formal-ql-20261022-01/kernel__12051b318bc3ce5b42d6d786191008284b067d83/query.ql",
+      "archived": "archives/round-20261022/kernel__12051b318bc3ce5b42d6d786191008284b067d83/query.ql",
+      "sha256": "f6748a59a0f5372940bff2cfe1ff26122d1f113e145538464783300c533a8846",
+      "bytes": 162
+    },
+    {
+      "source": "/home/suiren/qlcoder-cpp-lite/runs/formal-ql-20261022-01/kernel__12051b318bc3ce5b42d6d786191008284b067d83/query.qll",
+      "archived": "archives/round-20261022/kernel__12051b318bc3ce5b42d6d786191008284b067d83/query.qll",
+      "sha256": "5c682803c803b8e0c2fbcdd7f8f7242d6ff784b3cd4951e6b0d6175ef62a265a",
+      "bytes": 3333
+    },
+    {
+      "source": "/home/suiren/spec-ql/b-6/generated/results.csv",
+      "archived": "archives/round-20261022/kernel__12051b318bc3ce5b42d6d786191008284b067d83/oracle-b-6-default.csv",
+      "sha256": "3382c4d4170d37e723aafe6ca4d202746d4276c775e6d7eab0c514cc547bec9a",
+      "bytes": 152
+    },
+    {
+      "source": "/home/suiren/qlcoder-cpp-lite/runs/formal-ql-20261022-01/kernel__02828845dda5ccf921ab2557c6ca17b6e7fc70e2/input.json",
+      "archived": "archives/round-20261022/kernel__02828845dda5ccf921ab2557c6ca17b6e7fc70e2/input.json",
+      "sha256": "5805a4abc65dbccefa3d2d2723af08d64ec84e9261c767baeaf07ee112a06a01",
+      "bytes": 9157
+    },
+    {
+      "source": "/home/suiren/qlcoder-cpp-lite/runs/formal-ql-20261022-01/kernel__02828845dda5ccf921ab2557c6ca17b6e7fc70e2/query.ql",
+      "archived": "archives/round-20261022/kernel__02828845dda5ccf921ab2557c6ca17b6e7fc70e2/query.ql",
+      "sha256": "383e090a77be76ad167653c2037d2dafa114306b44228c251587b2691b33b86c",
+      "bytes": 191
+    },
+    {
+      "source": "/home/suiren/qlcoder-cpp-lite/runs/formal-ql-20261022-01/kernel__02828845dda5ccf921ab2557c6ca17b6e7fc70e2/query.qll",
+      "archived": "archives/round-20261022/kernel__02828845dda5ccf921ab2557c6ca17b6e7fc70e2/query.qll",
+      "sha256": "52e5e39fa816fa47ad53b8122747a947a75c45e0e29e98f6cf4d0d4144306e21",
+      "bytes": 1929
+    },
+    {
+      "source": "/home/suiren/qlcoder-cpp-lite/runs/formal-ql-20261022-01/kernel__9c14791748708d87c4d02ba74eb7e281e141d6e4/input.json",
+      "archived": "archives/round-20261022/kernel__9c14791748708d87c4d02ba74eb7e281e141d6e4/input.json",
+      "sha256": "187a52ceaae5e2872e5dda6749634031f4686c48e1056cdc636bce9d41dca669",
+      "bytes": 8933
+    },
+    {
+      "source": "/home/suiren/qlcoder-cpp-lite/runs/formal-ql-20261022-01/kernel__9c14791748708d87c4d02ba74eb7e281e141d6e4/query.ql",
+      "archived": "archives/round-20261022/kernel__9c14791748708d87c4d02ba74eb7e281e141d6e4/query.ql",
+      "sha256": "d6d719f2d1b43b9565a34af8d8c659962208d8bef69d12c9ea62c22d74e4bad1",
+      "bytes": 152
+    },
+    {
+      "source": "/home/suiren/qlcoder-cpp-lite/runs/formal-ql-20261022-01/kernel__9c14791748708d87c4d02ba74eb7e281e141d6e4/query.qll",
+      "archived": "archives/round-20261022/kernel__9c14791748708d87c4d02ba74eb7e281e141d6e4/query.qll",
+      "sha256": "0332410570b2d79073fdef8c1fc0a7b7d8e4c8619ba5ea79128b9f1a2b985469",
+      "bytes": 1961
+    },
+    {
+      "source": "/home/suiren/qlcoder-cpp-lite/runs/formal-ql-20261022-01/kernel__7185ad2672a7d50bc384de0e38d90b75d99f3d82/input.json",
+      "archived": "archives/round-20261022/kernel__7185ad2672a7d50bc384de0e38d90b75d99f3d82/input.json",
+      "sha256": "05984ef972509aac73ed6e006f5336f1cf7c6ed9e60b00b2f5926aae3888fa57",
+      "bytes": 9249
+    },
+    {
+      "source": "/home/suiren/qlcoder-cpp-lite/runs/formal-ql-20261022-01/kernel__7185ad2672a7d50bc384de0e38d90b75d99f3d82/query.ql",
+      "archived": "archives/round-20261022/kernel__7185ad2672a7d50bc384de0e38d90b75d99f3d82/query.ql",
+      "sha256": "aa12865a6254a7dded2c73c010fec3861250337131f9a6a7b4e384f30631d52e",
+      "bytes": 166
+    },
+    {
+      "source": "/home/suiren/qlcoder-cpp-lite/runs/formal-ql-20261022-01/kernel__7185ad2672a7d50bc384de0e38d90b75d99f3d82/query.qll",
+      "archived": "archives/round-20261022/kernel__7185ad2672a7d50bc384de0e38d90b75d99f3d82/query.qll",
+      "sha256": "ff60ccf32624009ed8149acce523966fb50aa19e96bffa38281f77736ca59fde",
+      "bytes": 3643
+    },
+    {
+      "source": "/home/suiren/spec-ql/b-21/generated/results.csv",
+      "archived": "archives/round-20261022/kernel__7185ad2672a7d50bc384de0e38d90b75d99f3d82/oracle-b-21-original.csv",
+      "sha256": "8ab2082284e3a084e33be118345935e50338a500cd4d5b445bec8f7022abd371",
+      "bytes": 33
+    },
+    {
+      "source": "/home/suiren/spec-ql/b-21/generated/results-dataset-version.csv",
+      "archived": "archives/round-20261022/kernel__7185ad2672a7d50bc384de0e38d90b75d99f3d82/oracle-b-21-dataset.csv",
+      "sha256": "8ab2082284e3a084e33be118345935e50338a500cd4d5b445bec8f7022abd371",
+      "bytes": 33
+    },
+    {
+      "source": "/home/suiren/qlcoder-cpp-lite/runs/formal-ql-20261022-01/kernel__d50f2ab6f050311dbf7b8f5501b25f0bf64a439b/input.json",
+      "archived": "archives/round-20261022/kernel__d50f2ab6f050311dbf7b8f5501b25f0bf64a439b/input.json",
+      "sha256": "55a95cbaf601ee964ed4574a59a7d15d23c7293b7c7915cb52a08e322b284055",
+      "bytes": 10342
+    },
+    {
+      "source": "/home/suiren/qlcoder-cpp-lite/runs/formal-ql-20261022-01/qlpack.yml",
+      "archived": "archives/round-20261022/qlpack.yml",
+      "sha256": "4841af63fc8ab8af1c2e5399d2c8e5cffd216c7183d7f19feba91c184a3793d2",
+      "bytes": 82
+    },
+    {
+      "source": "/home/suiren/qlcoder-cpp-lite/runs/formal-ql-20261022-01/codeql-pack.lock.yml",
+      "archived": "archives/round-20261022/codeql-pack.lock.yml",
+      "sha256": "712146adbcc9bfd2cf94b60e6abe76b65220c5a1404351304ed55ebcca830d9d",
+      "bytes": 472
+    },
+    {
+      "source": "/home/suiren/spec-ql/README.md",
+      "archived": "archives/round-20261022/historical-report.md",
+      "sha256": "b437cc76cf8284532d5a37b3d76d5357c5b2843ca5be605c8569975540661241",
+      "bytes": 6957
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-1.c",
+      "archived": "data/oracles/b-1/dataset.c",
+      "sha256": "1d899a0f2fbab3ce0b7e556eea0d05eb2fe18d3d49fb03aeabe877c606349e68",
+      "bytes": 755
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-10.c",
+      "archived": "data/oracles/b-10/dataset.c",
+      "sha256": "16f9b44fa8f827b170ee6dd441c5de625bf9b09b0cf34f619b2f02f0969c53cc",
+      "bytes": 618
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-11.c",
+      "archived": "data/oracles/b-11/dataset.c",
+      "sha256": "13bf6cda40fd12ccee29851dc2d95f08664fecc9b7b79d86b68558f4ed73b895",
+      "bytes": 512
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-12.c",
+      "archived": "data/oracles/b-12/dataset.c",
+      "sha256": "098a28a871739bcc7c40999d2565ef94251b7aed9280a6b2e13dd3c5dc04f3e7",
+      "bytes": 576
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-13.c",
+      "archived": "data/oracles/b-13/dataset.c",
+      "sha256": "e4ea9eac346d481d9195025a66bf12fb0fc27363bd9fac78b882065b08362cdf",
+      "bytes": 2233
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-14.c",
+      "archived": "data/oracles/b-14/dataset.c",
+      "sha256": "e8ecb8edd7940d85c3d93e0281d06820cd4e55ea1cc6096f363892ef65d9deea",
+      "bytes": 254
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-15.c",
+      "archived": "data/oracles/b-15/dataset.c",
+      "sha256": "1a9b044b0035de1d2fac971c79de8f14b38cf8b6010c840074cc4c74832d8c51",
+      "bytes": 461
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-16.c",
+      "archived": "data/oracles/b-16/dataset.c",
+      "sha256": "9b3a7e963bbcd39f1862260a2e556a9788b30a65103ff064dc9706e1cda549c4",
+      "bytes": 2748
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-2.c",
+      "archived": "data/oracles/b-2/dataset.c",
+      "sha256": "ae97a28455aca35733495d9e91598afa2e46ccfe9f8967f14794b277cb9b5077",
+      "bytes": 461
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-20.c",
+      "archived": "data/oracles/b-20/dataset.c",
+      "sha256": "1295dde74ebe5e5126c9d01bab1921b866a87998f7cb0c085a036e697fa04548",
+      "bytes": 603
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-22.c",
+      "archived": "data/oracles/b-22/dataset.c",
+      "sha256": "5b2f573b9d8d846ca8ab475a21aa4997031b3c506a3baa1521dbe20aa3c8653f",
+      "bytes": 836
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-26.c",
+      "archived": "data/oracles/b-26/dataset.c",
+      "sha256": "73645a13481018eb448007d0f31b2a98c1cd33a76e5aa343b075ebb3fd9f14ef",
+      "bytes": 456
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-27.c",
+      "archived": "data/oracles/b-27/dataset.c",
+      "sha256": "7495bbb57ca744f470624b1f82fcb6add402b37e2434f97c994e7884d0d3571a",
+      "bytes": 1081
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-28.c",
+      "archived": "data/oracles/b-28/dataset.c",
+      "sha256": "d28078095a3d6f163a12b138b80a00818856e38508181790a02ff74a0288ef3e",
+      "bytes": 1524
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-29.c",
+      "archived": "data/oracles/b-29/dataset.c",
+      "sha256": "fa43ff2ef5db09de8be8fb2e9587c63c72e338129e6704d13760531ae7727308",
+      "bytes": 1093
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-3.c",
+      "archived": "data/oracles/b-3/dataset.c",
+      "sha256": "42a27dde18c378db33a43dbdb19ec1ac8ec8da8412e7ec680cee7bbba953027e",
+      "bytes": 857
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-30.c",
+      "archived": "data/oracles/b-30/dataset.c",
+      "sha256": "d543b5be61eb99e89486d25364a55fadf87e8438e5889db78f9fabfb837e1b30",
+      "bytes": 1747
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-31.c",
+      "archived": "data/oracles/b-31/dataset.c",
+      "sha256": "586f158db51125c38f5f808980b8f6c8549f9b93a4e3ec380ab19eccd93b8387",
+      "bytes": 1548
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-4.c",
+      "archived": "data/oracles/b-4/dataset.c",
+      "sha256": "dcf2e8c1d808bfe805b18f1e17c510eaa9004a11e7b435a52a42bfdde02c8259",
+      "bytes": 481
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-5.c",
+      "archived": "data/oracles/b-5/dataset.c",
+      "sha256": "5ed7a287298f3243ba320a38cc75daac8aba125146fd6dd75bc8daa386f8bb74",
+      "bytes": 407
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-6.c",
+      "archived": "data/oracles/b-6/dataset.c",
+      "sha256": "c84c6c38320d92603ea983fd503ca5f013cbe7355ca37a8d4e60a004afac469e",
+      "bytes": 527
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-7.c",
+      "archived": "data/oracles/b-7/dataset.c",
+      "sha256": "5520aca0304ca6e11f3ca7b0fd0a584a7e25b77f3936c034b2236fcc0f36b9ba",
+      "bytes": 547
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-8.c",
+      "archived": "data/oracles/b-8/dataset.c",
+      "sha256": "61f2a3505da05a39d400ac3e04d389b187777466751e29f3825160485aa74a4d",
+      "bytes": 442
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/b-9.c",
+      "archived": "data/oracles/b-9/dataset.c",
+      "sha256": "5764ee6d9ff48b8c26a75f7e7a8ed7875712677be10b4a2372eb8fbce19c7839",
+      "bytes": 367
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-11.c",
+      "archived": "data/oracles/l-11/dataset.c",
+      "sha256": "d270c47b98a6bbef3b8c96e16f6d79ab358af5f523855f39adefd70aea31b99d",
+      "bytes": 1377
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-13.c",
+      "archived": "data/oracles/l-13/dataset.c",
+      "sha256": "d46a393c5b4f879d7f6119fbe3fa51f93b7af345b781eda9f5486400bf6c276d",
+      "bytes": 470
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-15.c",
+      "archived": "data/oracles/l-15/dataset.c",
+      "sha256": "70b4efcdb508ce69f89860f77cce3b9ca457b4861ce999651ca2ce7119807fa0",
+      "bytes": 419
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-16.c",
+      "archived": "data/oracles/l-16/dataset.c",
+      "sha256": "6707a17a6f338d47b8c9e28ed837e7a12a7c83df7348ab59f14cd0470d9a5399",
+      "bytes": 510
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-18.c",
+      "archived": "data/oracles/l-18/dataset.c",
+      "sha256": "bc4e3c5653d85b949a5511a3b6b7563f6659a89adf5cc1303f38f9638745e029",
+      "bytes": 559
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-19.c",
+      "archived": "data/oracles/l-19/dataset.c",
+      "sha256": "06bceb1d3e1852a39ff2bca5b049aa7b3b266b14743a33ce5d74a70132c966ed",
+      "bytes": 669
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-2.c",
+      "archived": "data/oracles/l-2/dataset.c",
+      "sha256": "fafcc0820463dd62fd11261bbaf86ecf78a04ebc964e21596a27127e08e7665f",
+      "bytes": 142
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-23.c",
+      "archived": "data/oracles/l-23/dataset.c",
+      "sha256": "bfebc57a722399b168e426b2b44549bf5ddc9d0832cc94dc338a3ef7e1752e37",
+      "bytes": 573
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-25.c",
+      "archived": "data/oracles/l-25/dataset.c",
+      "sha256": "f3ad95018be5f5691e4440964188c2928bb9ffc656cd917c1509f433a379069d",
+      "bytes": 468
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-29.c",
+      "archived": "data/oracles/l-29/dataset.c",
+      "sha256": "0fd74a4266fa940e49ba8728aa861f987a996f9e179befdc4bc04425c5e7e14a",
+      "bytes": 1199
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-30.c",
+      "archived": "data/oracles/l-30/dataset.c",
+      "sha256": "79b3a4e517af5548c168353ee0c764f798e29fe86354eda34090bff51ef02adc",
+      "bytes": 667
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-37.c",
+      "archived": "data/oracles/l-37/dataset.c",
+      "sha256": "649ff9e943b2979ef36bdfd3bfb683d3a2b6fcf97760d7799637b536b50fef78",
+      "bytes": 442
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-38.c",
+      "archived": "data/oracles/l-38/dataset.c",
+      "sha256": "cb0041d7683ad05425cd175a35b6f7e49afa75cc1ff3ad526e14e5557a6fd7b9",
+      "bytes": 795
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-41.c",
+      "archived": "data/oracles/l-41/dataset.c",
+      "sha256": "67a9245cc754ca654ac4eb2458992c1edba3599ab7fc60c8ac8a7b091f34c0cb",
+      "bytes": 1353
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-43.c",
+      "archived": "data/oracles/l-43/dataset.c",
+      "sha256": "6f6a4d6a4bf43a39d90cae7825055c40e2025ca240660aa77f9d63e7235a9e72",
+      "bytes": 344
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-50.c",
+      "archived": "data/oracles/l-50/dataset.c",
+      "sha256": "65bb7f10c3215747cc6f3713308c4f6bb91bc72c512f760b707f11ccb1a675a2",
+      "bytes": 930
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-52.c",
+      "archived": "data/oracles/l-52/dataset.c",
+      "sha256": "bcdbc02c0cd021c9d5666904caae4164feb884c028ac69a9b6177268e1210183",
+      "bytes": 1199
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-54.c",
+      "archived": "data/oracles/l-54/dataset.c",
+      "sha256": "97d5cb00e9eaac3c354c86334349c4f623a4acfc4b291183a156f91205afde4d",
+      "bytes": 1785
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-55.c",
+      "archived": "data/oracles/l-55/dataset.c",
+      "sha256": "eaf7ce0e7a6d33895a25bd4881d12fb85878a58622689eea6b61d0ff4c2f9737",
+      "bytes": 1115
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-56.c",
+      "archived": "data/oracles/l-56/dataset.c",
+      "sha256": "26c9a1edd1b7feb07f0003a90200ca7a444bf8f1ed7cc9b0328eabd395e0ebe3",
+      "bytes": 1547
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-57.c",
+      "archived": "data/oracles/l-57/dataset.c",
+      "sha256": "885127c6ad361a2a6c7f29b79f30a3d28779cc3b04099ee51a3aba7966bfafea",
+      "bytes": 1765
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-58.c",
+      "archived": "data/oracles/l-58/dataset.c",
+      "sha256": "35aff4cb4c5fd3a2c1b3b433153b1c5b06b9ffc16e2945fe2be64f139f6dfd47",
+      "bytes": 1355
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/reproduction_material/test_cases/l-8.c",
+      "archived": "data/oracles/l-8/dataset.c",
+      "sha256": "b3ad1d062d1f58fe11cfd84e163c339da22939a4522fe7c7f5eeca55c0559f66",
+      "bytes": 521
+    },
+    {
+      "source": "/home/suiren/cisb-llm/P_commits.json",
+      "source_sha256": "00e6b3e05641babc7e732387f780f96acaf73cd1a87383d8339aa9a2e30b1853",
+      "selected_ids": [
+        "0f20615d64ee2ad5e2a133a812382d0c4071589b",
+        "45a94d7cd45ed991914011919e7d40eb6d2546d1",
+        "51bcf092917bfaa88d762879d0bbfe7619e8c16c",
+        "8690ba446defe2e2b81803756c099d2943dfd5fd",
+        "8c031ba63f8f2a9efc471cb45b2ff18271556544",
+        "94f6bac1058fd59a8bd472d18c4b77f220d930b0",
+        "a9d57ef15cbe327fe54416dd194ee0ea66ae53a4",
+        "ede6b6bc43c68ef030f88235e91e85939b8bdb49"
+      ],
+      "archived": "data/raw/commits_spec_cases_supplement.json",
+      "sha256": "f370b0bf9db2153e91414b65642acd54dea8a44f034e10e6b26ff1d2c9597954",
+      "bytes": 21943
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/dataset/old/CISB-dataset-detailed-info.csv",
+      "archived": "data/dataset-info-legacy.csv",
+      "sha256": "1369af9d62d09771688a2a1819b964978c8af352a62b167f91a139ffc6ab2953",
+      "bytes": 12094
+    },
+    {
+      "source": "/home/suiren/CISB-dataset/dataset/CISB-dataset-reproduce-update.csv",
+      "archived": "data/reproduction-info.csv",
+      "sha256": "8ce0e91c6c816e576638f9e5b3365d8bc57a4c0b8bd4c730933fecc370373c04",
+      "bytes": 3708
+    }
+  ]
+}

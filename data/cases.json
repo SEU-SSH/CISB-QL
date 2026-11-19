@@ -1,0 +1,743 @@
+{
+  "format": "cisb-cases-v1",
+  "cases": [
+    {
+      "source": "kernel",
+      "source_id": "12051b318bc3ce5b42d6d786191008284b067d83",
+      "dataset_id": "l-2",
+      "label": "const 写入",
+      "oracle": {
+        "id": "b-6",
+        "filename": "b-6.c",
+        "mapping_basis": "user_confirmed",
+        "variants": [
+          {
+            "name": "default",
+            "path": "data/oracles/b-6/default.c",
+            "sha256": "7d8d954e2aa94efd2a486c4df3b14cef769728efbf22b5839f158ebd8c6660d4",
+            "expected_lines": [
+              19
+            ]
+          },
+          {
+            "name": "dataset",
+            "path": "data/oracles/b-6/dataset.c",
+            "sha256": "c84c6c38320d92603ea983fd503ca5f013cbe7355ca37a8d4e60a004afac469e",
+            "expected_lines": [
+              19
+            ]
+          }
+        ]
+      },
+      "raw_files": [
+        "data/raw/commits_until2020.json"
+      ],
+      "selection": {
+        "legacy_file": "12051b318b_spec.md",
+        "sha256": "8b03767ce72348c65f4bcdf17015b8e6f36381247254bc7f6fbff8b91eec8de0",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "available",
+        "basis": "user_confirmed"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "02828845dda5ccf921ab2557c6ca17b6e7fc70e2",
+      "dataset_id": "l-16",
+      "label": "asm 内存操作后的空指针检查",
+      "oracle": {
+        "id": "l-16",
+        "filename": "l-16.c",
+        "mapping_basis": "dataset_commit_id_and_source_review",
+        "variants": [
+          {
+            "name": "dataset",
+            "path": "data/oracles/l-16/dataset.c",
+            "sha256": "6707a17a6f338d47b8c9e28ed837e7a12a7c83df7348ab59f14cd0470d9a5399",
+            "expected_lines": [
+              18
+            ]
+          }
+        ]
+      },
+      "raw_files": [
+        "data/raw/commits_until2020.json"
+      ],
+      "selection": {
+        "legacy_file": "02828845dd_spec.md",
+        "sha256": "95bb4c9fdfebeaca94984eb8cf841906f763bddd2a33dfda50629a7f6a202280",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "available",
+        "basis": "data/dataset-info.csv"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "9c14791748708d87c4d02ba74eb7e281e141d6e4",
+      "dataset_id": "l-49",
+      "label": "未要求编译器保留的读取",
+      "oracle": null,
+      "raw_files": [
+        "data/raw/commits_since2021.json"
+      ],
+      "selection": {
+        "legacy_file": "9c14791748_spec.md",
+        "sha256": "77ae2b83d5fa7e76b9598f4fae53d0851bf0246f68fd89bce1e40583fe1d2f03",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "missing",
+        "reason": "对照表将本例归为 l-49，已归档的 48 个数据集程序中没有该编号，未找到可确认的替代 oracle。"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "7185ad2672a7d50bc384de0e38d90b75d99f3d82",
+      "dataset_id": "l-9",
+      "label": "未要求编译器保留的清零写入",
+      "oracle": {
+        "id": "b-21",
+        "filename": "b-21.c",
+        "mapping_basis": "user_confirmed",
+        "variants": [
+          {
+            "name": "original",
+            "path": "data/oracles/b-21/original.c",
+            "sha256": "229aaa9d6784c4264a68f297d6b8f0e63c6ca33b5a13066aa60ba1c1f5189c91",
+            "expected_lines": [
+              21
+            ]
+          },
+          {
+            "name": "dataset",
+            "path": "data/oracles/b-21/dataset.c",
+            "sha256": "9b91db6482b5b728c66fc01b43f4f9e5ca3ae72d903baaa3303abb6d81e12e74",
+            "expected_lines": [
+              22
+            ]
+          }
+        ]
+      },
+      "raw_files": [
+        "data/raw/commits_formal_spec_supplement.json"
+      ],
+      "selection": {
+        "legacy_file": "7185ad2672_spec.md",
+        "sha256": "745e7dcdae98ebca75400e674baffc3c34b5ec439f592b5ce5012b2dbcd43fcf",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "available",
+        "basis": "user_confirmed"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "d50f2ab6f050311dbf7b8f5501b25f0bf64a439b",
+      "dataset_id": "l-8",
+      "label": "移位范围保护与结果检查",
+      "oracle": {
+        "id": "l-8",
+        "filename": "l-8.c",
+        "mapping_basis": "dataset_commit_id_and_source_review",
+        "variants": [
+          {
+            "name": "dataset",
+            "path": "data/oracles/l-8/dataset.c",
+            "sha256": "b3ad1d062d1f58fe11cfd84e163c339da22939a4522fe7c7f5eeca55c0559f66",
+            "expected_lines": [
+              16
+            ]
+          }
+        ]
+      },
+      "raw_files": [
+        "data/raw/commits_until2020.json"
+      ],
+      "selection": {
+        "legacy_file": "d50f2ab6f0_spec.md",
+        "sha256": "930b77776dac5794f43d8002e872d81af7160feaf738eb6e385632c35e51675c",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "available",
+        "basis": "data/dataset-info.csv"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "04ef0f1a0169a14b8e653af1178524ab4390133f",
+      "dataset_id": "l-23",
+      "label": "非对齐结构体复制",
+      "oracle": {
+        "id": "l-23",
+        "filename": "l-23.c",
+        "mapping_basis": "dataset_commit_id_and_source_review",
+        "variants": [
+          {
+            "name": "dataset",
+            "path": "data/oracles/l-23/dataset.c",
+            "sha256": "bfebc57a722399b168e426b2b44549bf5ddc9d0832cc94dc338a3ef7e1752e37",
+            "expected_lines": [
+              19
+            ]
+          }
+        ]
+      },
+      "raw_files": [
+        "data/raw/commits_until2020.json"
+      ],
+      "selection": {
+        "legacy_file": "04ef0f1a01_spec.md",
+        "sha256": "a2ea478233daabf9d4f7aef6bbeb2bad391cedf1e41fd244f837513d0fc691d0",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "available",
+        "basis": "data/dataset-info.csv"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "067e710b9a982a92cc8294d7fa0f1e924c65bba1",
+      "dataset_id": "l-38",
+      "label": "硬件能力检查与汇编重排",
+      "oracle": null,
+      "raw_files": [
+        "data/raw/commits_until2020.json"
+      ],
+      "selection": {
+        "legacy_file": "067e710b9a_spec.md",
+        "sha256": "3177cb1c8632d81924a0c0926c5c277f5efe5fab39a2fc80f6f3d716f664ae9d",
+        "mapping_source": "data/dataset-info-legacy.csv"
+      },
+      "oracle_search": {
+        "status": "conflicting",
+        "reason": "旧表归为 l-38；当前 l-38 的条目和程序已改为循环中共享变量读取，与该 commit 的 ARM CP15 汇编越过硬件能力检查不符，不能作为本例 oracle。"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "0f20615d64ee2ad5e2a133a812382d0c4071589b",
+      "dataset_id": "l-48",
+      "label": "BPF 位域读取与重排",
+      "oracle": null,
+      "raw_files": [
+        "data/raw/commits_spec_cases_supplement.json"
+      ],
+      "selection": {
+        "legacy_file": "0f20615d64_spec.md",
+        "sha256": "09673692ce8504178f1ed7d6ec04972b1c9641b6449ab64a2403b7ffa32c607b",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "missing",
+        "reason": "对照表将本例归为 l-48，已归档的 48 个数据集程序中没有该编号，未找到可确认的替代 oracle。"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "16f5e707d6f6f7644ff07e583b8f18c3dcc5499f",
+      "dataset_id": "l-46",
+      "label": "并发访问与重排",
+      "oracle": null,
+      "raw_files": [
+        "data/raw/commits_until2020.json"
+      ],
+      "selection": {
+        "legacy_file": "16f5e707d6_spec.md",
+        "sha256": "1a5d12964c68aa93b01f5fc031fde42c3be4a38e3f2afa0f6464db5669b80961",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "missing",
+        "reason": "对照表将本例归为 l-46，已归档的 48 个数据集程序中没有该编号，未找到可确认的替代 oracle。"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "1bd46782d08b01b73df0085b51ea1021b19b44fd",
+      "dataset_id": "l-18",
+      "label": "聚合赋值转为内存复制",
+      "oracle": {
+        "id": "l-18",
+        "filename": "l-18.c",
+        "mapping_basis": "dataset_commit_id_and_source_review",
+        "variants": [
+          {
+            "name": "dataset",
+            "path": "data/oracles/l-18/dataset.c",
+            "sha256": "bc4e3c5653d85b949a5511a3b6b7563f6659a89adf5cc1303f38f9638745e029",
+            "expected_lines": [
+              14
+            ]
+          }
+        ]
+      },
+      "raw_files": [
+        "data/raw/commits_until2020.json"
+      ],
+      "selection": {
+        "legacy_file": "1bd46782d0_spec.md",
+        "sha256": "269eef9f9f19c4187d38326ea148ef277d049319f580aad0fcd8605679e600ae",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "available",
+        "basis": "data/dataset-info.csv"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "455bd4c430b0c0a361f38e8658a0d6cb469942b5",
+      "dataset_id": "l-15",
+      "label": "内存读取被寄存器值替代",
+      "oracle": {
+        "id": "l-15",
+        "filename": "l-15.c",
+        "mapping_basis": "dataset_commit_id_and_source_review",
+        "variants": [
+          {
+            "name": "dataset",
+            "path": "data/oracles/l-15/dataset.c",
+            "sha256": "70b4efcdb508ce69f89860f77cce3b9ca457b4861ce999651ca2ce7119807fa0",
+            "expected_lines": [
+              15
+            ]
+          }
+        ]
+      },
+      "raw_files": [
+        "data/raw/commits_until2020.json"
+      ],
+      "selection": {
+        "legacy_file": "455bd4c430_spec.md",
+        "sha256": "2a36474618666bf2c11493dfb8a949e36f636c56f49f4eb978e24fe92f43bb57",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "available",
+        "basis": "data/dataset-info.csv"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "45a94d7cd45ed991914011919e7d40eb6d2546d1",
+      "dataset_id": "l-30",
+      "label": "函数调用间共享变量访问",
+      "oracle": {
+        "id": "l-30",
+        "filename": "l-30.c",
+        "mapping_basis": "dataset_commit_id_and_source_review",
+        "variants": [
+          {
+            "name": "dataset",
+            "path": "data/oracles/l-30/dataset.c",
+            "sha256": "79b3a4e517af5548c168353ee0c764f798e29fe86354eda34090bff51ef02adc",
+            "expected_lines": [
+              30
+            ]
+          }
+        ]
+      },
+      "raw_files": [
+        "data/raw/commits_spec_cases_supplement.json"
+      ],
+      "selection": {
+        "legacy_file": "45a94d7cd4_spec.md",
+        "sha256": "d81371e653c1733c2a24ddfb2ce18e35aaa8f0c431d19e4e31e1db027c86122c",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "available",
+        "basis": "data/dataset-info.csv"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "51bcf092917bfaa88d762879d0bbfe7619e8c16c",
+      "dataset_id": "l-35",
+      "label": "两次写入间的隐式读取",
+      "oracle": null,
+      "raw_files": [
+        "data/raw/commits_spec_cases_supplement.json"
+      ],
+      "selection": {
+        "legacy_file": "51bcf09291_spec.md",
+        "sha256": "0872ed52b97a30bb3b275d62e60784d6930588bcfee20c033128a1f276a11a51",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "missing",
+        "reason": "对照表将本例归为 l-35，已归档的 48 个数据集程序中没有该编号，未找到可确认的替代 oracle。"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "69102311a57d1fd65cdc4002c55c5d551c799044",
+      "dataset_id": "l-19",
+      "label": "条件读取被提升",
+      "oracle": {
+        "id": "l-19",
+        "filename": "l-19.c",
+        "mapping_basis": "dataset_commit_id_and_source_review",
+        "variants": [
+          {
+            "name": "dataset",
+            "path": "data/oracles/l-19/dataset.c",
+            "sha256": "06bceb1d3e1852a39ff2bca5b049aa7b3b266b14743a33ce5d74a70132c966ed",
+            "expected_lines": [
+              23
+            ]
+          }
+        ]
+      },
+      "raw_files": [
+        "data/raw/commits_until2020.json"
+      ],
+      "selection": {
+        "legacy_file": "69102311a5_spec.md",
+        "sha256": "70c16ce233da64dee132c70bbc2275e4ba148e8c9bacbcb926d959577ab1ae94",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "available",
+        "basis": "data/dataset-info.csv"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "8690ba446defe2e2b81803756c099d2943dfd5fd",
+      "dataset_id": "l-37",
+      "label": "延时空循环被删除",
+      "oracle": {
+        "id": "l-37",
+        "filename": "l-37.c",
+        "mapping_basis": "dataset_commit_id_and_source_review",
+        "variants": [
+          {
+            "name": "dataset",
+            "path": "data/oracles/l-37/dataset.c",
+            "sha256": "649ff9e943b2979ef36bdfd3bfb683d3a2b6fcf97760d7799637b536b50fef78",
+            "expected_lines": [
+              14
+            ]
+          }
+        ]
+      },
+      "raw_files": [
+        "data/raw/commits_spec_cases_supplement.json"
+      ],
+      "selection": {
+        "legacy_file": "8690ba446d_spec.md",
+        "sha256": "5da12d358e190976b9fe15c645242f86add82798b6786b6b244f76da57c8eb29",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "available",
+        "basis": "data/dataset-info.csv"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "86c38a31aa7f2dd6e74a262710bf8ebf7455acc5",
+      "dataset_id": "l-20",
+      "label": "优化引入非对齐访问",
+      "oracle": null,
+      "raw_files": [
+        "data/raw/commits_until2020.json"
+      ],
+      "selection": {
+        "legacy_file": "86c38a31aa_spec.md",
+        "sha256": "1776f329a289eb4b87bcd77d1b63d49d8bae689396afc49a55ba94a8c5743ab7",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "missing",
+        "reason": "对照表将本例归为 l-20，已归档的 48 个数据集程序中没有该编号，未找到可确认的替代 oracle。"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "8c031ba63f8f2a9efc471cb45b2ff18271556544",
+      "dataset_id": "l-44",
+      "label": "字节访问被加宽",
+      "oracle": null,
+      "raw_files": [
+        "data/raw/commits_spec_cases_supplement.json"
+      ],
+      "selection": {
+        "legacy_file": "8c031ba63f_spec.md",
+        "sha256": "0e5380b1a902030cb487d998302750b1edc0e5f89681348475af89e121f84bbd",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "missing",
+        "reason": "对照表将本例归为 l-44，已归档的 48 个数据集程序中没有该编号，未找到可确认的替代 oracle。"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "94f6bac1058fd59a8bd472d18c4b77f220d930b0",
+      "dataset_id": "l-41",
+      "label": "重复硬件检查被合并",
+      "oracle": {
+        "id": "l-41",
+        "filename": "l-41.c",
+        "mapping_basis": "dataset_commit_id_and_source_review",
+        "variants": [
+          {
+            "name": "dataset",
+            "path": "data/oracles/l-41/dataset.c",
+            "sha256": "67a9245cc754ca654ac4eb2458992c1edba3599ab7fc60c8ac8a7b091f34c0cb",
+            "expected_lines": [
+              70
+            ],
+            "build_flags": [
+              "-O0",
+              "-S"
+            ]
+          }
+        ]
+      },
+      "raw_files": [
+        "data/raw/commits_spec_cases_supplement.json"
+      ],
+      "selection": {
+        "legacy_file": "94f6bac105_spec.md",
+        "sha256": "694d93993820fa387b8f551c84ce33c1100cd48213ead5302b0fa64e219991b9",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "available",
+        "basis": "data/dataset-info.csv"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "9bc4f28af75a91aea0ae383f50b0a430c4509303",
+      "dataset_id": "l-21",
+      "label": "读取撕裂",
+      "oracle": null,
+      "raw_files": [
+        "data/raw/commits_until2020.json"
+      ],
+      "selection": {
+        "legacy_file": "9bc4f28af7_spec.md",
+        "sha256": "e6708178e0c1c9039eca7127bdf5d9955f3873a5e8f4a5ddc02f6ba4253e60ee",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "missing",
+        "reason": "对照表将本例归为 l-21，已归档的 48 个数据集程序中没有该编号，未找到可确认的替代 oracle。"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "a45e92a599e77ee6a850eabdd0141633fde03915",
+      "dataset_id": "l-29",
+      "label": "联合体清零与填充字节",
+      "oracle": {
+        "id": "l-29",
+        "filename": "l-29.c",
+        "mapping_basis": "dataset_commit_id_and_source_review",
+        "variants": [
+          {
+            "name": "dataset",
+            "path": "data/oracles/l-29/dataset.c",
+            "sha256": "0fd74a4266fa940e49ba8728aa861f987a996f9e179befdc4bc04425c5e7e14a",
+            "expected_lines": [
+              28
+            ]
+          }
+        ]
+      },
+      "raw_files": [
+        "data/raw/commits_until2020.json"
+      ],
+      "selection": {
+        "legacy_file": "a45e92a599_spec.md",
+        "sha256": "6a3a9ce82d251f36742507ec290afa8d437971e0e62361f6cc6e4f6273f15ea5",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "available",
+        "basis": "data/dataset-info.csv"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "a9d57ef15cbe327fe54416dd194ee0ea66ae53a4",
+      "dataset_id": "l-25",
+      "label": "switch 跳转表与 retpoline",
+      "oracle": {
+        "id": "l-25",
+        "filename": "l-25.c",
+        "mapping_basis": "dataset_commit_id_and_source_review",
+        "variants": [
+          {
+            "name": "dataset",
+            "path": "data/oracles/l-25/dataset.c",
+            "sha256": "f3ad95018be5f5691e4440964188c2928bb9ffc656cd917c1509f433a379069d",
+            "expected_lines": [
+              10
+            ]
+          }
+        ]
+      },
+      "raw_files": [
+        "data/raw/commits_spec_cases_supplement.json"
+      ],
+      "selection": {
+        "legacy_file": "a9d57ef15c_spec.md",
+        "sha256": "6323d88434a42ea668ac3c59c5c57897b927e35a12ff085d60b2074c8607c7e2",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "available",
+        "basis": "data/dataset-info.csv"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "b6a9b7f6b1f21735a7456d534dc0e68e61359d2c",
+      "dataset_id": "l-4",
+      "label": "并发数据竞争",
+      "oracle": null,
+      "raw_files": [
+        "data/raw/commits_until2020.json"
+      ],
+      "selection": {
+        "legacy_file": "b6a9b7f6b1_spec.md",
+        "sha256": "cffab708e3509f16ab9fbf34542f379161cd38e9aa5d82d83b721d0988052480",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "missing",
+        "reason": "对照表将本例归为 l-4，已归档的 48 个数据集程序中没有该编号，未找到可确认的替代 oracle。"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "beaec533fc2701a28a4d667f67c9f59c6e4e0d13",
+      "dataset_id": "l-13",
+      "label": "指针偏移溢出检查",
+      "oracle": {
+        "id": "l-13",
+        "filename": "l-13.c",
+        "mapping_basis": "dataset_commit_id_and_source_review",
+        "variants": [
+          {
+            "name": "dataset",
+            "path": "data/oracles/l-13/dataset.c",
+            "sha256": "d46a393c5b4f879d7f6119fbe3fa51f93b7af345b781eda9f5486400bf6c276d",
+            "expected_lines": [
+              16
+            ]
+          }
+        ]
+      },
+      "raw_files": [
+        "data/raw/commits_until2020.json"
+      ],
+      "selection": {
+        "legacy_file": "beaec533fc_spec.md",
+        "sha256": "3274f3103a7c4957f5afa39d3018bfb9d5717e3251a38640bdc1b8e187d9df43",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "available",
+        "basis": "data/dataset-info.csv"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "ede6b6bc43c68ef030f88235e91e85939b8bdb49",
+      "dataset_id": "l-43",
+      "label": "循环写入被内建函数替代",
+      "oracle": {
+        "id": "l-43",
+        "filename": "l-43.c",
+        "mapping_basis": "dataset_commit_id_and_source_review",
+        "variants": [
+          {
+            "name": "dataset",
+            "path": "data/oracles/l-43/dataset.c",
+            "sha256": "6f6a4d6a4bf43a39d90cae7825055c40e2025ca240660aa77f9d63e7235a9e72",
+            "expected_lines": [
+              12
+            ]
+          }
+        ]
+      },
+      "raw_files": [
+        "data/raw/commits_spec_cases_supplement.json"
+      ],
+      "selection": {
+        "legacy_file": "ede6b6bc43_spec.md",
+        "sha256": "ea90ea3e8b3b4e181ca99007f58c26bfa9719bc9b309ca141b7d7b063b103470",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "available",
+        "basis": "data/dataset-info.csv"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "f4519fd9375d310c608f9a47e4f3a0579bc94998",
+      "dataset_id": "l-5",
+      "label": "数据竞争与访问优化",
+      "oracle": null,
+      "raw_files": [
+        "data/raw/commits_until2020.json"
+      ],
+      "selection": {
+        "legacy_file": "f4519fd937_spec.md",
+        "sha256": "53d2f9a9e50a28fd9e1cd8b1b9a0a6fa67cfa22fccd714baaf1fe91b2327947b",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "missing",
+        "reason": "对照表将本例归为 l-5，已归档的 48 个数据集程序中没有该编号，未找到可确认的替代 oracle。"
+      }
+    },
+    {
+      "source": "kernel",
+      "source_id": "f729a1b0f8df7091cea3729fc0e414f5326e1163",
+      "dataset_id": "l-11",
+      "label": "结构体填充字节泄露",
+      "oracle": {
+        "id": "l-11",
+        "filename": "l-11.c",
+        "mapping_basis": "dataset_commit_id_and_source_review",
+        "variants": [
+          {
+            "name": "dataset",
+            "path": "data/oracles/l-11/dataset.c",
+            "sha256": "d270c47b98a6bbef3b8c96e16f6d79ab358af5f523855f39adefd70aea31b99d",
+            "expected_lines": [
+              56
+            ]
+          }
+        ]
+      },
+      "raw_files": [
+        "data/raw/commits_until2020.json"
+      ],
+      "selection": {
+        "legacy_file": "f729a1b0f8_spec.md",
+        "sha256": "8b4d52e3cce3de54103fb890e01b5a796b7da9a04c19d9acafed17f10f040291",
+        "mapping_source": "data/dataset-info.csv"
+      },
+      "oracle_search": {
+        "status": "available",
+        "basis": "data/dataset-info.csv"
+      }
+    }
+  ]
+}

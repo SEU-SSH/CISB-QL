@@ -1,0 +1,960 @@
+diff --git a/LOCAL_FIXES.md b/LOCAL_FIXES.md
+new file mode 100644
+index 0000000..239bc3f
+--- /dev/null
++++ b/LOCAL_FIXES.md
+@@ -0,0 +1,37 @@
++# Local MCP repair
++
++Base: upstream v2.27.2, commit fc315437c6f178f7038a634af20460412213c3cb.
++Local revision: 20261009-mcp-fixes. This is not an upstream release.
++
++- The client supplies CODEQL_MCP_TMP_DIR in its process environment.
++- CLI tools expose plain object schemas over tools/list and normalize aliases
++  inside their handlers, validating alias types and rejecting unknown/duplicate keys.
++- Stdio EOF and signals share an idempotent shutdown. Pending LSP requests,
++  queued CLI commands and starting children are cleaned up. Protocol shutdown
++  requests have short deadlines; child termination escalates from SIGTERM to
++  SIGKILL and waits for exit. All three managed child types use the same helper.
++
++Deployment configuration, a portable source patch, acceptance script, fixtures
++and receipts are maintained in /home/suiren/qlcoder-cpp-lite. See
++revisions/20261009-mcp-fixes.md in that project.
++
++Build dependencies remain at the upstream lockfile versions. npm 12 requires
++explicit install-script approval; only esbuild is approved in package.json.
++The upstream lockfile omits platform package entries for esbuild, so its
++postinstall may download the matching Linux binary (0.28.2).
++
++Rebuild from this checkout after dependency installation:
++
++```sh
++npm run lint --workspace server
++cd server
++node esbuild.config.js
++```
++
++The standard npm run build --workspace server also reruns esbuild postinstall,
++which may require network access again. Use the two commands above for offline
++rebuilds after dependencies are installed. Do not point ESBUILD_BINARY_PATH at
++esbuild's own downloaded fallback file: it may be hard-linked to the executable
++that postinstall rewrites. Do not build concurrently with a server session.
++
++The global npm installation and historical generation harness are unchanged.
+diff --git a/package.json b/package.json
+index e5c79ea..9d253ac 100644
+--- a/package.json
++++ b/package.json
+@@ -3,6 +3,9 @@
+   "version": "2.27.2",
+   "description": "An MCP server supporting LLM requests for CodeQL development tools and resources.",
+   "private": true,
++  "allowScripts": {
++    "esbuild": true
++  },
+   "type": "module",
+   "keywords": [
+     "codeql",
+diff --git a/server/src/codeql-development-mcp-server.ts b/server/src/codeql-development-mcp-server.ts
+index 2f26869..728e882 100644
+--- a/server/src/codeql-development-mcp-server.ts
++++ b/server/src/codeql-development-mcp-server.ts
+@@ -102,6 +102,7 @@ export async function startServer(mode: 'stdio' | 'http' = 'stdio'): Promise<Mcp
+   // language server and CLI server JVMs so they are warm when the first tool
+   // calls arrive.  This avoids 2-60 s cold-start penalties per JVM.
+   const manager = initServerManager();
++  setupGracefulShutdown(server, mode);
+   Promise.all([
+     manager.warmUpLanguageServer(),
+     manager.warmUpCLIServer(),
+@@ -157,15 +158,17 @@ export async function startServer(mode: 'stdio' | 'http' = 'stdio'): Promise<Mcp
+     });
+   }
+ 
+-  setupGracefulShutdown(server);
+   return server;
+ }
+ 
+ /**
+  * Set up graceful shutdown handling
+  */
+-function setupGracefulShutdown(server: McpServer): void {
++function setupGracefulShutdown(server: McpServer, mode: 'stdio' | 'http'): void {
++  let closing = false;
+   const shutdown = async () => {
++    if (closing) return;
++    closing = true;
+     logger.info('Shutting down server...');
+     try {
+       // Shut down all CodeQL background servers first
+@@ -181,6 +184,15 @@ function setupGracefulShutdown(server: McpServer): void {
+ 
+   process.on('SIGINT', shutdown);
+   process.on('SIGTERM', shutdown);
++  if (mode === 'stdio') {
++    process.stdin.once('end', shutdown);
++    const onclose = server.server.onclose;
++    server.server.onclose = () => {
++      onclose?.();
++      void shutdown();
++    };
++    if (process.stdin.readableEnded) void shutdown();
++  }
+ }
+ 
+ /**
+diff --git a/server/src/lib/cli-server.ts b/server/src/lib/cli-server.ts
+index c393af4..3aaf03e 100644
+--- a/server/src/lib/cli-server.ts
++++ b/server/src/lib/cli-server.ts
+@@ -11,11 +11,11 @@
+ import { ChildProcess, spawn } from 'child_process';
+ import { delimiter } from 'path';
+ import { EventEmitter } from 'events';
+-import { clearTimeout, setTimeout } from 'timers';
+ import { buildCLIServerArgs, CLIServerConfig } from './server-config';
+ import { getResolvedCodeQLDir } from './cli-executor';
+ import { logger } from '../utils/logger';
+ import { waitForProcessReady } from '../utils/process-ready';
++import { shutdownChildProcess } from '../utils/process-shutdown';
+ 
+ /**
+  * A queued command waiting to be sent to the CLI server.
+@@ -36,7 +36,7 @@ interface QueuedCommand {
+  */
+ export class CodeQLCLIServer extends EventEmitter {
+   private commandInProgress = false;
+-  private commandQueue: Array<() => void> = [];
++  private commandQueue: QueuedCommand[] = [];
+   private readonly config: CLIServerConfig;
+   private currentReject: ((_error: Error) => void) | null = null;
+   private currentResolve: ((_value: string) => void) | null = null;
+@@ -84,21 +84,13 @@ export class CodeQLCLIServer extends EventEmitter {
+ 
+     this.process.on('error', (error: Error) => {
+       logger.error('CLI server process error:', error);
+-      if (this.currentReject) {
+-        this.currentReject(error);
+-        this.currentReject = null;
+-        this.currentResolve = null;
+-      }
++      this.rejectAllPending(error);
+       this.emit('error', error);
+     });
+ 
+     this.process.on('exit', (code: number | null) => {
+       logger.info(`CLI server exited with code: ${code}`);
+-      if (this.currentReject) {
+-        this.currentReject(new Error(`CLI server exited unexpectedly with code: ${code}`));
+-        this.currentReject = null;
+-        this.currentResolve = null;
+-      }
++      this.rejectAllPending(new Error(`CLI server exited unexpectedly with code: ${code}`));
+       this.process = null;
+       this.emit('exit', code);
+     });
+@@ -118,14 +110,12 @@ export class CodeQLCLIServer extends EventEmitter {
+    */
+   runCommand(args: string[]): Promise<string> {
+     return new Promise((resolve, reject) => {
+-      const execute = () => {
+-        this.executeCommand({ args, reject, resolve });
+-      };
++      const command = { args, reject, resolve };
+ 
+       if (this.commandInProgress) {
+-        this.commandQueue.push(execute);
++        this.commandQueue.push(command);
+       } else {
+-        execute();
++        this.executeCommand(command);
+       }
+     });
+   }
+@@ -134,44 +124,19 @@ export class CodeQLCLIServer extends EventEmitter {
+    * Gracefully shut down the CLI server.
+    */
+   async shutdown(): Promise<void> {
+-    if (!this.process) {
+-      return;
+-    }
+-
++    const child = this.process;
++    if (!child) return;
+     logger.info('Shutting down CodeQL CLI Server...');
+-
++    this.rejectAllPending(new Error('CLI server shut down'));
+     try {
+-      // Send shutdown command
+-      this.process.stdin?.write(JSON.stringify(['shutdown']), 'utf8');
+-      this.process.stdin?.write(this.nullBuffer);
+-    } catch (error) {
+-      logger.warn('Error during CLI server shutdown request:', error);
++      await shutdownChildProcess(child, () => {
++        child.stdin?.write(JSON.stringify(['shutdown']), 'utf8');
++        child.stdin?.write(this.nullBuffer);
++        child.stdin?.end();
++      });
++    } finally {
++      this.rejectAllPending(new Error('CLI server shut down'));
+     }
+-
+-    // Give it a moment, then force kill
+-    await new Promise<void>((resolve) => {
+-      const timer = setTimeout(() => {
+-        if (this.process) {
+-          this.process.kill('SIGTERM');
+-          this.process = null;
+-        }
+-        resolve();
+-      }, 2000);
+-
+-      if (this.process) {
+-        this.process.once('exit', () => {
+-          clearTimeout(timer);
+-          this.process = null;
+-          resolve();
+-        });
+-      } else {
+-        clearTimeout(timer);
+-        resolve();
+-      }
+-    });
+-
+-    this.commandInProgress = false;
+-    this.commandQueue = [];
+     logger.info('CodeQL CLI Server stopped');
+   }
+ 
+@@ -184,6 +149,15 @@ export class CodeQLCLIServer extends EventEmitter {
+ 
+   // ---- private helpers ----
+ 
++  private rejectAllPending(error: Error): void {
++    this.currentReject?.(error);
++    this.currentReject = null;
++    this.currentResolve = null;
++    this.commandInProgress = false;
++    for (const command of this.commandQueue) command.reject(error);
++    this.commandQueue = [];
++  }
++
+   private executeCommand(cmd: QueuedCommand): void {
+     if (!this.process?.stdin) {
+       cmd.reject(new Error('CLI server is not running'));
+@@ -231,7 +205,7 @@ export class CodeQLCLIServer extends EventEmitter {
+   private runNext(): void {
+     const next = this.commandQueue.shift();
+     if (next) {
+-      next();
++      this.executeCommand(next);
+     }
+   }
+ }
+diff --git a/server/src/lib/cli-tool-registry.ts b/server/src/lib/cli-tool-registry.ts
+index c6b770a..df084ed 100644
+--- a/server/src/lib/cli-tool-registry.ts
++++ b/server/src/lib/cli-tool-registry.ts
+@@ -8,7 +8,9 @@ import { CLIExecutionResult, executeCodeQLCommand, executeQLTCommand } from './c
+ import { readDatabaseMetadata, resolveDatabasePath } from './database-resolver';
+ import { logger } from '../utils/logger';
+ import { getOrCreateLogDirectory } from './log-directory-manager';
+-import { buildEnhancedToolSchema } from './param-normalization';
++import { buildParameterNormalizer } from './param-normalization';
++import { formatAllValidationErrors } from './tool-validation';
++import { ErrorCode, McpError } from '@modelcontextprotocol/sdk/types.js';
+ import { resolveQueryPath } from './query-resolver';
+ import { cacheDatabaseAnalyzeResults, processQueryRunResults } from './result-processor';
+ import { getUserWorkspaceDir, packageRootDir } from '../utils/package-paths';
+@@ -159,7 +161,7 @@ export const defaultCLIResultProcessor = (
+ /**
+  * Register a CLI tool with the MCP server.
+  *
+- * The raw `inputSchema` shape is wrapped by {@link buildEnhancedToolSchema}
++ * The public schema remains a ZodObject; the handler normalizes aliases
+  * so that:
+  *  - camelCase / snake_case variants of kebab-case keys are silently
+  *    normalised (e.g. `sourceRoot` → `source-root`);
+@@ -178,20 +180,21 @@ export function registerCLITool(server: McpServer, definition: CLIToolDefinition
+ 
+   // Build enhanced schema that normalises property-name variants and
+   // produces actionable error messages for truly unknown keys.
+-  const enhancedSchema = buildEnhancedToolSchema(inputSchema);
++  const normalizer = buildParameterNormalizer(inputSchema);
+ 
+   server.registerTool(
+     name,
+     {
+       description,
+-      // The enhanced schema is a pre-built ZodEffects (passthrough + transform).
+-      // Using registerTool() instead of tool() because the latter's argument
+-      // parsing rejects ZodEffects as "unrecognized objects".  registerTool()
+-      // passes inputSchema directly to getZodSchemaObject(), which correctly
+-      // recognises any Zod schema instance.
+-      inputSchema: enhancedSchema,
++      // tools/list requires a plain object schema; normalize aliases in the handler.
++      inputSchema: z.object(inputSchema).passthrough(),
+     },
+     async (params: Record<string, unknown>) => {
++      const normalized = normalizer.safeParse(params);
++      if (!normalized.success) {
++        throw new McpError(ErrorCode.InvalidParams, formatAllValidationErrors(normalized.error));
++      }
++      params = normalized.data;
+       // Track temporary directories for cleanup
+       const tempDirsToCleanup: string[] = [];
+       
+diff --git a/server/src/lib/language-server.ts b/server/src/lib/language-server.ts
+index b8e2f77..4a4b790 100644
+--- a/server/src/lib/language-server.ts
++++ b/server/src/lib/language-server.ts
+@@ -13,6 +13,7 @@ import { getPackageVersion } from '../utils/package-paths';
+ import { getProjectTmpDir } from '../utils/temp-dir';
+ import { getResolvedCodeQLDir } from './cli-executor';
+ import { waitForProcessReady } from '../utils/process-ready';
++import { shutdownChildProcess } from '../utils/process-shutdown';
+ 
+ export interface LSPMessage {
+   jsonrpc: '2.0';
+@@ -224,11 +225,13 @@ export class CodeQLLanguageServer extends EventEmitter {
+ 
+     this.server.on('error', (error) => {
+       logger.error('CodeQL Language Server error:', error);
++      this.rejectAllPending(error);
+       this.emit('error', error);
+     });
+ 
+     this.server.on('exit', (code) => {
+       logger.info('CodeQL Language Server exited with code:', code);
++      this.rejectAllPending(new Error(`Language server exited with code: ${code}`));
+       this.server = null;
+       this.isInitialized = false;
+       this.emit('exit', code);
+@@ -310,7 +313,7 @@ export class CodeQLLanguageServer extends EventEmitter {
+     this.server.stdin.write(fullMessage);
+   }
+ 
+-  private sendRequest(method: string, params?: unknown): Promise<unknown> {
++  private sendRequest(method: string, params?: unknown, timeoutMs = 60_000): Promise<unknown> {
+     const id = this.messageId++;
+     const message: LSPMessage = {
+       jsonrpc: '2.0',
+@@ -326,16 +329,27 @@ export class CodeQLLanguageServer extends EventEmitter {
+           this.pendingResponses.delete(id);
+           reject(new Error(`LSP request timeout for method: ${method}`));
+         }
+-      }, 60_000); // 60 second timeout (Windows CI cold JVM can exceed 30s)
++      }, timeoutMs);
+ 
+       this.pendingResponses.set(id, {
+         reject: (err: Error) => { clearTimeout(timer); reject(err); },
+         resolve: (val: unknown) => { clearTimeout(timer); resolve(val); },
+       });
+-      this.sendMessage(message);
++      try {
++        this.sendMessage(message);
++      } catch (error) {
++        this.pendingResponses.delete(id);
++        clearTimeout(timer);
++        reject(error instanceof Error ? error : new Error(String(error)));
++      }
+     });
+   }
+ 
++  private rejectAllPending(error: Error): void {
++    for (const pending of this.pendingResponses.values()) pending.reject(error);
++    this.pendingResponses.clear();
++  }
++
+   private sendNotification(method: string, params?: unknown): void {
+     const message: LSPMessage = {
+       jsonrpc: '2.0',
+@@ -600,46 +614,25 @@ export class CodeQLLanguageServer extends EventEmitter {
+   }
+ 
+   async shutdown(): Promise<void> {
+-    if (!this.server) {
+-      return;
+-    }
+-
++    const child = this.server;
++    if (!child) return;
+     logger.info('Shutting down CodeQL Language Server...');
+-
+     try {
+-      await this.sendRequest('shutdown', {});
+-      if (this.server) {
+-        this.sendNotification('exit', {});
+-      }
+-    } catch (error) {
+-      logger.warn('Error during graceful shutdown:', error);
+-    }
+-
+-    // Force kill if needed
+-    await new Promise<void>((resolve) => {
+-      const timer = setTimeout(() => {
+-        if (this.server) {
+-          this.server.kill('SIGTERM');
++      await shutdownChildProcess(child, async () => {
++        // Prewarming has not completed the LSP initialize handshake.
++        if (this.isInitialized) {
++          await this.sendRequest('shutdown', {}, 500);
++          if (this.server === child) this.sendNotification('exit', {});
+         }
+-        resolve();
+-      }, 1000);
+-
+-      if (this.server) {
+-        this.server.once('exit', () => {
+-          clearTimeout(timer);
+-          this.server = null;
+-          resolve();
+-        });
+-      } else {
+-        clearTimeout(timer);
+-        resolve();
+-      }
+-    });
+-
+-    this.isInitialized = false;
++        child.stdin?.end();
++      });
++    } finally {
++      this.rejectAllPending(new Error('Language server shut down'));
++      this.isInitialized = false;
++    }
+   }
+ 
+   isRunning(): boolean {
+     return this.server !== null && !this.server.killed;
+   }
+-}
+\ No newline at end of file
++}
+diff --git a/server/src/lib/param-normalization.ts b/server/src/lib/param-normalization.ts
+index f5e1de5..7c53752 100644
+--- a/server/src/lib/param-normalization.ts
++++ b/server/src/lib/param-normalization.ts
+@@ -70,12 +70,18 @@ export function suggestPropertyName(
+  */
+ export function buildEnhancedToolSchema(
+   shape: Record<string, z.ZodTypeAny>,
++): z.ZodTypeAny {
++  return z.object(shape).passthrough().pipe(buildParameterNormalizer(shape));
++}
++
++/** Normalize already validated tool arguments without reapplying field transforms. */
++export function buildParameterNormalizer(
++  shape: Record<string, z.ZodTypeAny>,
+ ): z.ZodTypeAny {
+   const knownKeys = new Set(Object.keys(shape));
+ 
+   return z
+-    .object(shape)
+-    .passthrough()
++    .record(z.unknown())
+     .transform((data, ctx) => {
+       const normalized: Record<string, unknown> = {};
+       const unknownEntries: Array<{ key: string; hint?: string; isDuplicate: boolean }> = [];
+@@ -88,8 +94,15 @@ export function buildEnhancedToolSchema(
+           // Try to find a kebab-case equivalent
+           const suggestion = suggestPropertyName(key, knownKeys);
+           if (suggestion && !(suggestion in data) && !(suggestion in normalized)) {
+-            // Silently normalize to the canonical kebab-case key
+-            normalized[suggestion] = value;
++            // Aliases passed through the public schema still need type validation.
++            const parsed = shape[suggestion].safeParse(value);
++            if (parsed.success) {
++              normalized[suggestion] = parsed.data;
++            } else {
++              for (const issue of parsed.error.issues) {
++                ctx.addIssue({ ...issue, path: [key, ...issue.path] });
++              }
++            }
+           } else {
+             // Either no suggestion (truly unknown) or the canonical key is
+             // already present.  Capture the suggestion so the error message
+diff --git a/server/src/lib/query-server.ts b/server/src/lib/query-server.ts
+index 52a4ef3..778a0b4 100644
+--- a/server/src/lib/query-server.ts
++++ b/server/src/lib/query-server.ts
+@@ -17,6 +17,7 @@ import { buildQueryServerArgs, QueryServerConfig } from './server-config';
+ import { getResolvedCodeQLDir } from './cli-executor';
+ import { logger } from '../utils/logger';
+ import { waitForProcessReady } from '../utils/process-ready';
++import { shutdownChildProcess } from '../utils/process-shutdown';
+ 
+ /**
+  * A pending request awaiting a response from the query server.
+@@ -80,6 +81,7 @@ export class CodeQLQueryServer extends EventEmitter {
+ 
+     this.process.on('error', (error: Error) => {
+       logger.error('Query server process error:', error);
++      this.rejectAllPending(error);
+       this.emit('error', error);
+     });
+ 
+@@ -146,39 +148,17 @@ export class CodeQLQueryServer extends EventEmitter {
+    * Gracefully shut down the query server.
+    */
+   async shutdown(): Promise<void> {
+-    if (!this.process) {
+-      return;
+-    }
+-
++    const child = this.process;
++    if (!child) return;
+     logger.info('Shutting down CodeQL Query Server...');
+-
+     try {
+-      await this.sendRequest('shutdown', {}, 5000);
+-    } catch (error) {
+-      logger.warn('Error during query server graceful shutdown:', error);
++      await shutdownChildProcess(child, async () => {
++        await this.sendRequest('shutdown', {}, 500);
++        child.stdin?.end();
++      });
++    } finally {
++      this.rejectAllPending(new Error('Query server shut down'));
+     }
+-
+-    // Force kill if process lingers
+-    await new Promise<void>((resolve) => {
+-      const timer = setTimeout(() => {
+-        if (this.process) {
+-          this.process.kill('SIGTERM');
+-          this.process = null;
+-        }
+-        resolve();
+-      }, 2000);
+-
+-      if (this.process) {
+-        this.process.once('exit', () => {
+-          clearTimeout(timer);
+-          this.process = null;
+-          resolve();
+-        });
+-      } else {
+-        clearTimeout(timer);
+-        resolve();
+-      }
+-    });
+   }
+ 
+   /**
+diff --git a/server/src/lib/server-manager.ts b/server/src/lib/server-manager.ts
+index cc23d0e..df0e53b 100644
+--- a/server/src/lib/server-manager.ts
++++ b/server/src/lib/server-manager.ts
+@@ -60,6 +60,8 @@ export class CodeQLServerManager {
+ 
+   /** In-flight `getOrRestart` promises, keyed by server type, to serialize concurrent calls. */
+   private pendingStarts = new Map<CodeQLServerType, Promise<CodeQLCLIServer | CodeQLLanguageServer | CodeQLQueryServer>>();
++  private closing = false;
++  private shutdownPromise: Promise<void> | undefined;
+ 
+   /** The session ID used for cache isolation. */
+   private sessionId: string;
+@@ -158,8 +160,17 @@ export class CodeQLServerManager {
+   /**
+    * Shut down all managed servers.
+    */
+-  async shutdownAll(): Promise<void> {
++  shutdownAll(): Promise<void> {
++    if (this.shutdownPromise) return this.shutdownPromise;
++    this.closing = true;
++    this.shutdownPromise = this.stopAll();
++    return this.shutdownPromise;
++  }
++
++  private async stopAll(): Promise<void> {
+     logger.info(`Shutting down all servers for session: ${this.sessionId}`);
++    // Register rejection handlers before stopping children still in start().
++    const starts = Promise.allSettled(this.pendingStarts.values());
+     const shutdownPromises = Array.from(this.servers.entries()).map(
+       async ([type, managed]) => {
+         try {
+@@ -170,6 +181,7 @@ export class CodeQLServerManager {
+       },
+     );
+     await Promise.all(shutdownPromises);
++    await starts;
+     this.servers.clear();
+     logger.info('All servers shut down');
+   }
+@@ -276,6 +288,7 @@ export class CodeQLServerManager {
+     config: ServerConfig,
+     factory: () => CodeQLCLIServer | CodeQLLanguageServer | CodeQLQueryServer,
+   ): Promise<CodeQLCLIServer | CodeQLLanguageServer | CodeQLQueryServer> {
++    if (this.closing) throw new Error('CodeQL server manager is shutting down');
+     // If another call is already starting a server of this type, wait for it
+     // to settle (success or failure) and then re-check whether the result is
+     // still usable.
+@@ -283,6 +296,7 @@ export class CodeQLServerManager {
+     if (inflight) {
+       try { await inflight; } catch { /* swallow — original caller handles the rejection */ }
+     }
++    if (this.closing) throw new Error('CodeQL server manager is shutting down');
+ 
+     const work = this.doGetOrRestart(type, config, factory);
+     this.pendingStarts.set(type, work);
+@@ -323,17 +337,25 @@ export class CodeQLServerManager {
+       await this.stopServer(existing);
+       this.servers.delete(type);
+     }
++    if (this.closing) throw new Error('CodeQL server manager is shutting down');
+ 
+-    // Start a new server
++    // Track ownership before awaiting readiness so shutdown includes warm-up.
+     const server = factory();
+-    await server.start();
+-
+-    this.servers.set(type, {
++    const managed: ManagedServer = {
+       configHash: hash,
+       server,
+       sessionId: this.sessionId,
+       type,
+-    });
++    };
++    this.servers.set(type, managed);
++    try {
++      await server.start();
++      if (this.closing) throw new Error('CodeQL server manager is shutting down');
++    } catch (error) {
++      await this.stopServer(managed);
++      if (this.servers.get(type) === managed) this.servers.delete(type);
++      throw error;
++    }
+ 
+     logger.info(`${type} server started (hash: ${hash.substring(0, 8)})`);
+     return server;
+diff --git a/server/src/utils/process-shutdown.ts b/server/src/utils/process-shutdown.ts
+new file mode 100644
+index 0000000..b877b52
+--- /dev/null
++++ b/server/src/utils/process-shutdown.ts
+@@ -0,0 +1,54 @@
++import { ChildProcess } from 'child_process';
++import { clearTimeout, setTimeout } from 'timers';
++import { logger } from './logger';
++
++const shutdowns = new WeakMap<ChildProcess, Promise<void>>();
++
++/** Bound the entire shutdown, including an unanswered protocol request. */
++export function shutdownChildProcess(
++  child: ChildProcess,
++  requestShutdown: () => void | Promise<void>,
++): Promise<void> {
++  const existing = shutdowns.get(child);
++  if (existing) return existing;
++  if (child.exitCode != null || child.signalCode != null || !child.pid) {
++    return Promise.resolve();
++  }
++
++  const work = new Promise<void>((resolve, reject) => {
++    const cleanup = () => {
++      clearTimeout(terminate);
++      clearTimeout(kill);
++      clearTimeout(deadline);
++      child.removeListener('exit', onExit);
++    };
++    const onExit = () => {
++      cleanup();
++      resolve();
++    };
++    const signal = (name: 'SIGTERM' | 'SIGKILL') => {
++      try {
++        child.kill(name);
++      } catch (error) {
++        logger.warn(`Unable to send ${name} to child ${child.pid}:`, error);
++      }
++    };
++    const terminate = setTimeout(() => signal('SIGTERM'), 1000);
++    const kill = setTimeout(() => signal('SIGKILL'), 1500);
++    const deadline = setTimeout(() => {
++      cleanup();
++      reject(new Error(`Child ${child.pid} did not exit within 2500 ms`));
++    }, 2500);
++    child.once('exit', onExit);
++
++    try {
++      Promise.resolve(requestShutdown()).catch((error) => {
++        logger.warn('Child graceful shutdown request failed:', error);
++      });
++    } catch (error) {
++      logger.warn('Child graceful shutdown request failed:', error);
++    }
++  });
++  shutdowns.set(child, work);
++  return work;
++}
+diff --git a/server/test/src/lib/cli-schema-protocol.test.ts b/server/test/src/lib/cli-schema-protocol.test.ts
+new file mode 100644
+index 0000000..218b08c
+--- /dev/null
++++ b/server/test/src/lib/cli-schema-protocol.test.ts
+@@ -0,0 +1,57 @@
++import { Client } from '@modelcontextprotocol/sdk/client/index.js';
++import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
++import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++import { registerCLITool } from '../../../src/lib/cli-tool-registry';
++import { executeCodeQLCommand } from '../../../src/lib/cli-executor';
++import { patchValidateToolInput } from '../../../src/lib/tool-validation';
++import { codeqlQueryCompileTool } from '../../../src/tools/codeql/query-compile';
++
++vi.mock('../../../src/lib/cli-executor', () => ({
++  executeCodeQLCommand: vi.fn(), executeQLTCommand: vi.fn(),
++}));
++
++describe('CLI schema over MCP', () => {
++  let client: Client;
++  let server: McpServer;
++  beforeEach(async () => {
++    vi.clearAllMocks();
++    vi.mocked(executeCodeQLCommand).mockResolvedValue({ success: true, stdout: 'ok', stderr: '' });
++    server = new McpServer({ name: 'test', version: '1' });
++    patchValidateToolInput(server);
++    registerCLITool(server, codeqlQueryCompileTool);
++    client = new Client({ name: 'test-client', version: '1' });
++    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
++    await server.connect(serverTransport);
++    await client.connect(clientTransport);
++  });
++  afterEach(async () => { await client.close(); await server.close(); });
++
++  it('exposes fields, descriptions and required parameters in tools/list', async () => {
++    const { tools } = await client.listTools();
++    const schema = tools[0].inputSchema;
++    expect(schema.required).toContain('query');
++    expect(schema.properties?.query).toMatchObject({ type: 'string', description: expect.any(String) });
++    expect(schema.properties?.additionalArgs).toMatchObject({ type: 'array', items: { type: 'string' } });
++    expect(schema.properties?.['dump-dil']).toMatchObject({ type: 'boolean' });
++  });
++
++  it('normalizes a supported alias before CLI execution', async () => {
++    const result = await client.callTool({ name: 'codeql_query_compile', arguments: { query: '/tmp/query.ql', dumpDil: false } });
++    expect(result.isError).not.toBe(true);
++    expect(executeCodeQLCommand).toHaveBeenCalledWith(
++      'query compile', expect.objectContaining({ 'dump-dil': false }), ['/tmp/query.ql'], undefined,
++    );
++  });
++
++  it.each([
++    {}, { query: 7 }, { query: '/tmp/query.ql', additionalArgs: '--check-only' },
++    { query: '/tmp/query.ql', dumpDil: 'false' },
++    { query: '/tmp/query.ql', unknownFlag: true },
++    { query: '/tmp/query.ql', dumpDil: false, 'dump-dil': true },
++  ])('rejects invalid arguments without executing CLI: %j', async (args) => {
++    const result = await client.callTool({ name: 'codeql_query_compile', arguments: args });
++    expect(result.isError).toBe(true);
++    expect(executeCodeQLCommand).not.toHaveBeenCalled();
++  });
++});
+diff --git a/server/test/src/lib/cli-server.test.ts b/server/test/src/lib/cli-server.test.ts
+index e98d7a7..2610feb 100644
+--- a/server/test/src/lib/cli-server.test.ts
++++ b/server/test/src/lib/cli-server.test.ts
+@@ -105,6 +105,17 @@ describe('CodeQLCLIServer', () => {
+   });
+ 
+   describe('shutdown', () => {
++    it('rejects active and queued commands on shutdown', async () => {
++      const server = new CodeQLCLIServer({});
++      await server.start();
++      const active = expect(server.runCommand(['resolve', 'languages'])).rejects.toThrow('shut down');
++      const queued = expect(server.runCommand(['resolve', 'packs'])).rejects.toThrow('shut down');
++      const closed = server.shutdown();
++      mockProc.emit('exit', 0);
++      await closed;
++      await active;
++      await queued;
++    });
+     it('should not throw when server is not running', async () => {
+       const server = new CodeQLCLIServer({});
+       await expect(server.shutdown()).resolves.toBeUndefined();
+diff --git a/server/test/src/lib/language-server.test.ts b/server/test/src/lib/language-server.test.ts
+index a0a9212..d4c0361 100644
+--- a/server/test/src/lib/language-server.test.ts
++++ b/server/test/src/lib/language-server.test.ts
+@@ -5,7 +5,7 @@
+  * workspace management, openDocument/closeDocument, and normalizeLocations.
+  */
+ 
+-import { describe, expect, it, vi, beforeEach } from 'vitest';
++import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
+ import { EventEmitter } from 'events';
+ import { ChildProcess, spawn } from 'child_process';
+ import { CodeQLLanguageServer } from '../../../src/lib/language-server';
+@@ -54,6 +54,7 @@ function buildLspFrame(payload: object): string {
+ 
+ describe('CodeQLLanguageServer', () => {
+   let mockProc: ReturnType<typeof createMockProcess>;
++  afterEach(() => vi.useRealTimers());
+ 
+   beforeEach(() => {
+     vi.clearAllMocks();
+@@ -353,17 +354,52 @@ describe('CodeQLLanguageServer', () => {
+     it('should send shutdown/exit and clean up', async () => {
+       const ls = new CodeQLLanguageServer();
+       await ls.start();
++      const initialized = ls.initialize('file:///workspace');
++      mockProc.stdout.emit('data', Buffer.from(buildLspFrame({
++        id: 1, jsonrpc: '2.0', result: { capabilities: {} },
++      })));
++      await initialized;
+ 
+       const shutdownPromise = ls.shutdown();
+ 
+       // Simulate response to shutdown request
+       mockProc.stdout.emit('data', Buffer.from(buildLspFrame({
+-        id: 1, jsonrpc: '2.0', result: null,
++        id: 2, jsonrpc: '2.0', result: null,
+       })));
++      await Promise.resolve();
+       mockProc.emit('exit', 0);
+ 
+       await shutdownPromise;
+       expect(mockProc.stdin.write).toHaveBeenCalled();
+     });
++
++    it('rejects pending requests and clears timers when the child exits', async () => {
++      vi.useFakeTimers();
++      const ls = new CodeQLLanguageServer();
++      await ls.start();
++      const initialized = expect(ls.initialize('file:///workspace')).rejects.toThrow('exited');
++      mockProc.emit('exit', 143);
++      await initialized;
++      expect(vi.getTimerCount()).toBe(0);
++    });
++
++    it('clears the request timer if writing to the child fails', async () => {
++      vi.useFakeTimers();
++      const ls = new CodeQLLanguageServer();
++      await ls.start();
++      mockProc.stdin.write.mockImplementationOnce(() => { throw new Error('broken pipe'); });
++      await expect(ls.initialize()).rejects.toThrow('broken pipe');
++      expect(vi.getTimerCount()).toBe(0);
++    });
++
++    it('closes a prewarming server without an LSP shutdown request', async () => {
++      const ls = new CodeQLLanguageServer();
++      await ls.start();
++      const closed = ls.shutdown();
++      expect(mockProc.stdin.write).not.toHaveBeenCalled();
++      expect(mockProc.stdin.end).toHaveBeenCalledOnce();
++      mockProc.emit('exit', 0);
++      await closed;
++    });
+   });
+-});
+\ No newline at end of file
++});
+diff --git a/server/test/src/lib/query-server.test.ts b/server/test/src/lib/query-server.test.ts
+index b806829..fe7c6d4 100644
+--- a/server/test/src/lib/query-server.test.ts
++++ b/server/test/src/lib/query-server.test.ts
+@@ -127,6 +127,7 @@ describe('CodeQLQueryServer', () => {
+       // Simulate the response to the shutdown request
+       const responseFrame = buildJsonRpcFrame({ id: 1, jsonrpc: '2.0', result: null });
+       mockProc.stdout.emit('data', Buffer.from(responseFrame));
++      mockProc.emit('exit', 0);
+ 
+       await shutdownPromise;
+       expect(mockProc.stdin.write).toHaveBeenCalled();
+diff --git a/server/test/src/lib/server-manager.test.ts b/server/test/src/lib/server-manager.test.ts
+index 91e6087..ff4e054 100644
+--- a/server/test/src/lib/server-manager.test.ts
++++ b/server/test/src/lib/server-manager.test.ts
+@@ -5,6 +5,8 @@
+ import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
+ import { EventEmitter } from 'events';
+ import { existsSync } from 'fs';
++import { spawn } from 'child_process';
++import { waitForProcessReady } from '../../../src/utils/process-ready';
+ import {
+   CodeQLServerManager,
+   getServerManager,
+@@ -113,6 +115,24 @@ describe('CodeQLServerManager', () => {
+       const manager = new CodeQLServerManager();
+       await expect(manager.shutdownAll()).resolves.toBeUndefined();
+     });
++
++    it('owns prewarming children and prevents queued restarts during shutdown', async () => {
++      vi.mocked(waitForProcessReady).mockImplementationOnce((child) => new Promise((_resolve, reject) => {
++        child.once('exit', () => reject(new Error('exited during warm-up')));
++      }));
++      const manager = new CodeQLServerManager();
++      const first = manager.getLanguageServer({}).catch((error: Error) => error);
++      const second = manager.getLanguageServer({}).catch((error: Error) => error);
++      const child = vi.mocked(spawn).mock.results.at(-1)!.value;
++      child.stdin.end.mockImplementation(() => child.emit('exit', 0));
++      const stopping = manager.shutdownAll();
++      expect(manager.shutdownAll()).toBe(stopping);
++      await stopping;
++      expect(await first).toBeInstanceOf(Error);
++      expect(await second).toBeInstanceOf(Error);
++      expect(manager.getStatus().language).toBeNull();
++      await expect(manager.getLanguageServer({})).rejects.toThrow('shutting down');
++    });
+   });
+ 
+   describe('shutdownServer', () => {
+diff --git a/server/test/src/utils/process-shutdown.test.ts b/server/test/src/utils/process-shutdown.test.ts
+new file mode 100644
+index 0000000..0981ec4
+--- /dev/null
++++ b/server/test/src/utils/process-shutdown.test.ts
+@@ -0,0 +1,51 @@
++import { ChildProcess } from 'child_process';
++import { EventEmitter } from 'events';
++import { afterEach, describe, expect, it, vi } from 'vitest';
++import { shutdownChildProcess } from '../../../src/utils/process-shutdown';
++
++function childProcess() {
++  return Object.assign(new EventEmitter(), {
++    pid: 12345, exitCode: null, signalCode: null, kill: vi.fn(),
++  });
++}
++
++describe('bounded child shutdown', () => {
++  afterEach(() => vi.useRealTimers());
++
++  it('cleans up deadlines on normal exit and shares concurrent shutdown', async () => {
++    vi.useFakeTimers();
++    const child = childProcess();
++    const request = vi.fn();
++    const first = shutdownChildProcess(child as unknown as ChildProcess, request);
++    expect(shutdownChildProcess(child as unknown as ChildProcess, request)).toBe(first);
++    expect(request).toHaveBeenCalledOnce();
++    child.emit('exit', 0);
++    await first;
++    expect(vi.getTimerCount()).toBe(0);
++    expect(child.kill).not.toHaveBeenCalled();
++  });
++
++  it('terminates then kills even if the graceful request never settles', async () => {
++    vi.useFakeTimers();
++    const child = childProcess();
++    child.kill.mockImplementation((signal: string) => {
++      if (signal === 'SIGKILL') child.emit('exit', null, signal);
++      return true;
++    });
++    const closed = shutdownChildProcess(child as unknown as ChildProcess, () => new Promise(() => {}));
++    await vi.advanceTimersByTimeAsync(1500);
++    await closed;
++    expect(child.kill.mock.calls).toEqual([['SIGTERM'], ['SIGKILL']]);
++    expect(vi.getTimerCount()).toBe(0);
++  });
++
++  it('reports a child that cannot be reaped instead of claiming success', async () => {
++    vi.useFakeTimers();
++    const child = childProcess();
++    const closed = expect(shutdownChildProcess(child as unknown as ChildProcess, () => {}))
++      .rejects.toThrow('did not exit');
++    await vi.advanceTimersByTimeAsync(2500);
++    await closed;
++    expect(vi.getTimerCount()).toBe(0);
++  });
++});
