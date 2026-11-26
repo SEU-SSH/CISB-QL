@@ -1,52 +1,22 @@
 diff --git a/LOCAL_FIXES.md b/LOCAL_FIXES.md
 new file mode 100644
-index 0000000..239bc3f
 --- /dev/null
 +++ b/LOCAL_FIXES.md
-@@ -0,0 +1,37 @@
+@@ -0,0 +1,9 @@
 +# Local MCP repair
 +
-+Base: upstream v2.27.2, commit fc315437c6f178f7038a634af20460412213c3cb.
-+Local revision: 20261009-mcp-fixes. This is not an upstream release.
++The runtime changes were originally applied to upstream v2.27.2 and have been
++reapplied to v2.27.3 and v2.27.4. The local patch covers CLI aliases and object schemas,
++stdio EOF and signal handling, and the shutdown of managed subprocesses.
++Set CODEQL_MCP_TMP_DIR to a writable directory for each deployment.
 +
-+- The client supplies CODEQL_MCP_TMP_DIR in its process environment.
-+- CLI tools expose plain object schemas over tools/list and normalize aliases
-+  inside their handlers, validating alias types and rejecting unknown/duplicate keys.
-+- Stdio EOF and signals share an idempotent shutdown. Pending LSP requests,
-+  queued CLI commands and starting children are cleaned up. Protocol shutdown
-+  requests have short deadlines; child termination escalates from SIGTERM to
-+  SIGKILL and waits for exit. All three managed child types use the same helper.
-+
-+Deployment configuration, a portable source patch, acceptance script, fixtures
-+and receipts are maintained in /home/suiren/qlcoder-cpp-lite. See
-+revisions/20261009-mcp-fixes.md in that project.
-+
-+Build dependencies remain at the upstream lockfile versions. npm 12 requires
-+explicit install-script approval; only esbuild is approved in package.json.
-+The upstream lockfile omits platform package entries for esbuild, so its
-+postinstall may download the matching Linux binary (0.28.2).
-+
-+Rebuild from this checkout after dependency installation:
-+
-+```sh
-+npm run lint --workspace server
-+cd server
-+node esbuild.config.js
-+```
-+
-+The standard npm run build --workspace server also reruns esbuild postinstall,
-+which may require network access again. Use the two commands above for offline
-+rebuilds after dependencies are installed. Do not point ESBUILD_BINARY_PATH at
-+esbuild's own downloaded fallback file: it may be hard-linked to the executable
-+that postinstall rewrites. Do not build concurrently with a server session.
-+
-+The global npm installation and historical generation harness are unchanged.
++See pipeline/tools/README.md in qlcoder-cpp-lite for the upstream revision,
++build commands, C++ pack version and verification results.
 diff --git a/package.json b/package.json
 index e5c79ea..9d253ac 100644
 --- a/package.json
 +++ b/package.json
-@@ -3,6 +3,9 @@
-   "version": "2.27.2",
+@@ -4,5 +4,8 @@
    "description": "An MCP server supporting LLM requests for CodeQL development tools and resources.",
    "private": true,
 +  "allowScripts": {

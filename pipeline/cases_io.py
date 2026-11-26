@@ -3,9 +3,23 @@ import importlib.util
 import json
 from pathlib import Path
 import shutil
+from tempfile import TemporaryDirectory
 
 
 CASES = Path(__file__).resolve().parent / "cases"
+FINAL = CASES.with_name("final")
+
+
+def publish_query(case_id, pack):
+    """Publish a compiled query without exposing a partial .ql to folder runs."""
+    target = FINAL / f"{case_id}.ql"
+    if (pack / "codeql-pack.lock.yml").read_bytes() != (FINAL / "codeql-pack.lock.yml").read_bytes():
+        raise ValueError("候选查询与正式查询目录的依赖锁不一致")
+    with TemporaryDirectory(dir=FINAL) as tmp:
+        staged = Path(tmp) / "query.tmp"
+        shutil.copyfile(pack / "query.ql", staged)
+        staged.replace(target)
+    return target
 
 
 def verify_frozen(case_dir):
@@ -31,12 +45,13 @@ def replay(case_dir, output, rows_path=None):
     ir = load_ir(case_dir)
     query = ir.render_query(json.loads((rows_path or case_dir / "rows.json").read_bytes()))
     encoded = query.encode("utf-8")
-    reference = (case_dir / "final/query.ql").read_bytes()
-    if rows_path is None and encoded != reference:
-        raise ValueError("正式 IR 的重放结果与保存的 QL 不符")
+    digest = hashlib.sha256(encoded).hexdigest()
+    recorded = json.loads((case_dir / "history/replay.json").read_bytes())["query_sha256"]
+    if rows_path is None and digest != recorded:
+        raise ValueError("正式 IR 的重放结果与原始重放记录不符")
     output.mkdir(parents=True, exist_ok=False)
     for name in ("qlpack.yml", "codeql-pack.lock.yml"):
         shutil.copyfile(case_dir / "frozen/pack" / name, output / name)
     (output / "query.ql").write_bytes(encoded)
-    return {"status": "passed", "query": str(output / "query.ql"), "sha256": hashlib.sha256(encoded).hexdigest(),
-            "matches_recorded_query": encoded == reference}
+    return {"status": "passed", "query": str(output / "query.ql"), "sha256": digest,
+            "matches_recorded_query": digest == recorded}

@@ -13,14 +13,14 @@ import time
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
-from .protocol import MCPError, NAMES, TOOL_POLICY
+from .protocol import CPP_ALL_VERSION, MCPError, NAMES, TOOL_POLICY
 
 
 PACK_FILES = ("qlpack.yml", "codeql-pack.lock.yml", "query.ql", "query.qll")
 
 
 def cpp_all_root():
-    return (Path.home() / ".codeql/packages/codeql/cpp-all/7.0.0").resolve()
+    return (Path.home() / ".codeql/packages/codeql/cpp-all" / CPP_ALL_VERSION).resolve()
 
 
 class DevelopmentMCP:
@@ -142,7 +142,7 @@ class DevelopmentMCP:
         if name == "search_ql_code":
             if not isinstance(result.get("results"), list) or len(result["results"]) > 10:
                 raise MCPError("invalid source search result")
-            return {"pack": "codeql/cpp-all", "version": "7.0.0", **result}
+            return {**result, "pack": "codeql/cpp-all", "version": CPP_ALL_VERSION}
         if name == "codeql_lsp_completion":
             if not isinstance(result.get("items"), list):
                 raise MCPError("invalid completion result")

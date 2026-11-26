@@ -24,6 +24,8 @@ def _save(path, data):
 def _cli(*args, cwd=None):
     executable = os.getenv("CODEQL_PATH") or shutil.which("codeql") or "/usr/local/codeql/codeql"
     argv = [executable, *map(str, args)]
+    if os.getenv("CODEQL_COMMON_CACHES") and args and args[0] in ("query", "database", "pack"):
+        argv.append(f"--common-caches={os.environ['CODEQL_COMMON_CACHES']}")
     start = time.monotonic()
     try:
         proc = subprocess.run(argv, cwd=cwd, stdin=subprocess.DEVNULL, capture_output=True,

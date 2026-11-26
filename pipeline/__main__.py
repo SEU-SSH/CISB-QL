@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import sys
 
-from .cases_io import CASES, replay
+from .cases_io import CASES, FINAL, replay
 
 
 def main():
@@ -25,7 +25,7 @@ def main():
         if name == "replay":
             cmd.add_argument("--rows", type=Path, help="待重放的 IR JSON")
         if name in ("compile", "regress", "run"):
-            cmd.add_argument("--query", type=Path, help="指定含 query.ql 的查询包中的 QL 文件")
+            cmd.add_argument("--query", type=Path, help="指定查询包中的 .ql 文件")
         if name == "run":
             cmd.add_argument("--database", type=Path, required=True, help="已构建的 CodeQL 数据库目录")
         if name == "regress":
@@ -46,7 +46,7 @@ def main():
         result = replay(case, args.out, args.rows)
     else:
         from . import validation
-        query = (args.query or case / "final/query.ql").resolve()
+        query = (args.query or FINAL / f"{case.name}.ql").resolve()
         if args.action == "regress":
             result = validation.regress(args.case, query, args.out, args.databases_root)
         elif args.action == "compile":

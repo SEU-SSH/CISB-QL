@@ -6,9 +6,10 @@ import json
 import time
 
 
+CPP_ALL_VERSION = "12.4.0"
 NAMES = ("search_ql_code", "codeql_lsp_completion", "codeql_lsp_definition")
 TOOL_POLICY = {
-    "tools": list(NAMES), "search_root": "codeql/cpp-all@7.0.0",
+    "tools": list(NAMES), "search_root": f"codeql/cpp-all@{CPP_ALL_VERSION}",
     "search": {"literal": True, "case_sensitive": False, "max_results": 10, "context_lines": 6},
     "completion": "native result; retain full documentation, drop insertText; no paging or deduplication",
     "diagnostics": "CLI only; native virtual-document diagnostics cannot reliably resolve pack imports",
@@ -26,7 +27,7 @@ def model_tools():
         description = f"{name} on the read-only candidate in tool_context; workspace is set by the adapter."
         if name == "search_ql_code":
             fields = {"pattern": {"type": "string", "minLength": 1, "maxLength": 128}}
-            description = ("Find literal API names or source fragments in cpp-all 7.0.0. The adapter escapes "
+            description = (f"Find literal API names or source fragments in cpp-all {CPP_ALL_VERSION}. The adapter escapes "
                            "regex syntax and fixes the library directory. Case-insensitive; at most ten hits "
                            "with nearby source. Narrow the pattern if truncated. No source position required.")
         tools.append({"type": "function", "name": name, "description": description,

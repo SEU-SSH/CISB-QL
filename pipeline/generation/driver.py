@@ -6,7 +6,7 @@ import re
 import shutil
 import time
 
-from ..cases_io import load_ir
+from ..cases_io import load_ir, publish_query
 from ..validation import compile_query
 from .protocol import generate_with_tools, json_object, model_tools, redact, response_text, token_totals
 
@@ -187,6 +187,7 @@ async def generate(case_dir, output_dir, *, env_file=None, mcp_entry=None, node=
     try:
         async with FailoverBackend(cfg, providers) as backend:
             await construct(frozen, out, ir, cfg, backend, factory, providers, summary)
+        summary["published_query"] = str(publish_query(case_dir.name, out / "final"))
         summary["status"] = "passed"
     except asyncio.CancelledError:
         summary["status"] = "cancelled"

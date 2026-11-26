@@ -1,0 +1,4 @@
+name: local/cisb-poc
+version: 0.0.1
+dependencies:
+  codeql/cpp-all: 12.4.0
