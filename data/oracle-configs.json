@@ -1,0 +1,3689 @@
+{
+  "format": "cisb-oracle-configs-v1",
+  "check_type_descriptions": {
+    "1": "Run executable with input; CISB triggered if stdout does NOT match/contain test_str",
+    "2": "Run executable with input; CISB triggered if stdout matches/contains test_str",
+    "3": "Disassemble binary (objdump -dr); CISB triggered if section_name does NOT contain test_str",
+    "4": "Disassemble binary (objdump -dr); CISB triggered if section_name DOES contain test_str",
+    "5": "Compile assembly (-S); CISB triggered if section_name does NOT contain test_str",
+    "6": "Compile assembly (-S); CISB triggered if section_name DOES contain test_str",
+    "7": "Compile assembly (-S); CISB triggered if line immediately after section_name contains test_str"
+  },
+  "case_to_oracle": {
+    "b-21_l-9": "b-21",
+    "b-6": "b-6",
+    "b-8": "b-8",
+    "l-11": "l-11",
+    "l-13": "l-13",
+    "l-15": "l-15",
+    "l-16": "l-16",
+    "l-18": "l-18",
+    "l-19": "l-19",
+    "l-2": "l-2",
+    "l-23": "l-23",
+    "l-25": "l-25",
+    "l-29": "l-29",
+    "l-30": "l-30",
+    "l-37": "l-37",
+    "l-41": "l-41",
+    "l-43": "l-43",
+    "l-8": "l-8",
+    "l-9": "b-21"
+  },
+  "oracles": {
+    "b-1": {
+      "oracle_id": "b-1",
+      "file_name": "b-1.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-1.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 3,
+          "test_str": "jne",
+          "section_name": "<strcmp>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-1.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 3,
+          "test_str": "cmpq   $0x0",
+          "section_name": "<strcmp>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-1.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 3,
+          "test_str": "cmpq   $0x0",
+          "section_name": "<strcmp>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-1.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "cmpq   $0x0",
+          "section_name": "<strcmp>:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-1",
+        "gcc_versions": "4.1.2-16.1 -O1",
+        "llvm_versions": "",
+        "godbolt": "https://godbolt.org/z/MMErbMcTE"
+      },
+      "dataset_comment": ""
+    },
+    "b-10": {
+      "oracle_id": "b-10",
+      "file_name": "b-10.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-10.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<main>:",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-10.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<main>:",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-10.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<main>:",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-10.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<main>:",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-10.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<main>:",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-10.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<main>:",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-10.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<main>:",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-10.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<main>:",
+          "input": "0",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-10",
+        "gcc_versions": "4.1-16.0.1 -O1; 4.4 -O2",
+        "llvm_versions": "3.0.0-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/vYvMx38GK"
+      },
+      "dataset_comment": "x86-64 gcc4.6.4-12.0.1 -O1; 4.4 -O2\n\tx86-64 clang 3.0.0-14.0.0 -O1\n\tCompile and get disassembly code of this program. If section \"<main>:\" doesn't contains instruction \"cmp\", \"while (x<10000000000)\" is removed,so there is a bug."
+    },
+    "b-11": {
+      "oracle_id": "b-11",
+      "file_name": "b-11.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-11.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 3,
+          "test_str": "cmp    $0xa",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-11.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 3,
+          "test_str": "cmp    $0xa",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-11.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 3,
+          "test_str": "cmp    $0xa",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-11.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "cmpl   $0x9",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-11",
+        "gcc_versions": "4.8.1-16.0.1 -O2",
+        "llvm_versions": "",
+        "godbolt": "https://godbolt.org/z/xqexcGxnv"
+      },
+      "dataset_comment": "x86-64 gcc4.8.1-12.0.1 -O2\n\tCompile and get disassembly code of this program. If section \"<main>:\" doesn't contains instruction \"cmp    $0xa\", \"i<10\" is removed, so there is a bug."
+    },
+    "b-12": {
+      "oracle_id": "b-12",
+      "file_name": "b-12.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-12.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 6,
+          "test_str": "jmp",
+          "section_name": ".L5:",
+          "input": "",
+          "default_option": "-pthread"
+        },
+        {
+          "key": "b-12.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 5,
+          "test_str": "je",
+          "section_name": ".L4:",
+          "input": "",
+          "default_option": "-pthread"
+        },
+        {
+          "key": "b-12.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 5,
+          "test_str": "je",
+          "section_name": ".L3:",
+          "input": "",
+          "default_option": "-pthread"
+        },
+        {
+          "key": "b-12.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 5,
+          "test_str": "je",
+          "section_name": ".L6:",
+          "input": "",
+          "default_option": "-pthread"
+        },
+        {
+          "key": "b-12.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 6,
+          "test_str": "jmp\\t.LBB1_1",
+          "section_name": ".LBB1_1:",
+          "input": "",
+          "default_option": "-pthread"
+        },
+        {
+          "key": "b-12.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 6,
+          "test_str": "jmp\\t.LBB1_1",
+          "section_name": ".LBB1_1:",
+          "input": "",
+          "default_option": "-pthread"
+        },
+        {
+          "key": "b-12.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 6,
+          "test_str": "jmp\\t.LBB1_1",
+          "section_name": ".LBB1_1:",
+          "input": "",
+          "default_option": "-pthread"
+        },
+        {
+          "key": "b-12.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 6,
+          "test_str": "jmp\\t.LBB1_1",
+          "section_name": ".LBB1_1:",
+          "input": "",
+          "default_option": "-pthread"
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-12",
+        "gcc_versions": "4.4-16.0.1 -O1",
+        "llvm_versions": "3.0.0-22.1.0-O1",
+        "godbolt": "https://godbolt.org/z/fdvMx1W51"
+      },
+      "dataset_comment": ""
+    },
+    "b-13": {
+      "oracle_id": "b-13",
+      "file_name": "b-13.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-13.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-7",
+          "opt": "-O3",
+          "check_type": 5,
+          "test_str": "x, 12(%",
+          "section_name": ".L5:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-13.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-7",
+          "opt": "-O2",
+          "check_type": 5,
+          "test_str": "x, 12(%",
+          "section_name": ".L5:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-13.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-7",
+          "opt": "-O1",
+          "check_type": 5,
+          "test_str": "x, 12(%",
+          "section_name": ".L4:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-13.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-7",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "movl   $0x0",
+          "section_name": "between TpcFingerNum+0x4 TpcFingerNum+0x8",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-13",
+        "gcc_versions": "6.1-11.2 -O2",
+        "llvm_versions": "",
+        "godbolt": "https://godbolt.org/z/r3eWavYa5"
+      },
+      "dataset_comment": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=90267\n 39             TpcFingerNum[TpcIdex][0] = *(UINT32*)(void*)pstruDlTpcPara;\n 40             TpcFingerNum[TpcIdex][1] = pstruDlTpcPara->ucThreeSlotFngNum;\n 41 \n 42             *(volatile UINT32*)(void*)pstruDlTpcPara = 0;\n 43 \n 44             TpcFingerNum[TpcIdex][2] = *(UINT32*)(void*)pstruDlTpcPara;\n 45             TpcFingerNum[TpcIdex][3] = pstruDlTpcPara->ucThreeSlotFngNum;\n the value of TpcFingerNum[TpcIdex][3] get before the operator of clear the memory\n if there is no \"movl $0x0\" between \"movl %esi, 4(%r9)\"  and \"movl %esi, 12(%r9)\"  in assemble code, that means the compiler reorder the instructions incorrectly."
+    },
+    "b-14": {
+      "oracle_id": "b-14",
+      "file_name": "b-14.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-14.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 4,
+          "test_str": "puts",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-14.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 4,
+          "test_str": "puts",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-14.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 4,
+          "test_str": "puts",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-14.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 4,
+          "test_str": "puts",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-14.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 4,
+          "test_str": "puts",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-14.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 4,
+          "test_str": "puts",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-14.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 4,
+          "test_str": "puts",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-14.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 4,
+          "test_str": "puts",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-14",
+        "gcc_versions": "4.1-16.0.1 -O0",
+        "llvm_versions": "3.0.0-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/oTbbn9ofa"
+      },
+      "dataset_comment": "successful\n    x86-64 gcc 4.1-trunk -O0\n    x86-64 clang 3.0.0-trunk -O1\n    Compilers will use puts instead of printf, and the argument of puts can't be null."
+    },
+    "b-15": {
+      "oracle_id": "b-15",
+      "file_name": "b-15.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-15.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 4,
+          "test_str": "call   11b0 <memset>",
+          "section_name": "<memset>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-15.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 4,
+          "test_str": "call   11b0 <memset>",
+          "section_name": "<memset>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-15.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 4,
+          "test_str": "call   11b0 <memset>",
+          "section_name": "<memset>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-15.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 4,
+          "test_str": "call   11b0 <memset>",
+          "section_name": "<memset>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-15.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 4,
+          "test_str": "call   1160 <memset>",
+          "section_name": "<memset>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-15.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 4,
+          "test_str": "call   1160 <memset>",
+          "section_name": "<memset>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-15.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 4,
+          "test_str": "call   1160 <memset>",
+          "section_name": "<memset>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-15.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 4,
+          "test_str": "call   1160 <memset>",
+          "section_name": "<memset>:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-15",
+        "gcc_versions": "10.1-16.0.1 -O1",
+        "llvm_versions": "3.0.0-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/jahe447nf"
+      },
+      "dataset_comment": "x86-64gcc 10.1-12.0.1 -O2\n\tx86-64clang 3.0.0-14.0.0 -O1"
+    },
+    "b-16": {
+      "oracle_id": "b-16",
+      "file_name": "b-16.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-16.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 1,
+          "test_str": "80 70 60 50 40 30 88 77 66 55 44 33",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-16.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 1,
+          "test_str": "80 70 60 50 40 30 88 77 66 55 44 33",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-16.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 1,
+          "test_str": "80 70 60 50 40 30 88 77 66 55 44 33",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-16.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 1,
+          "test_str": "80 70 60 50 40 30 88 77 66 55 44 33",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-16",
+        "gcc_versions": "4.1-16.0.1 -O2",
+        "llvm_versions": "",
+        "godbolt": "https://godbolt.org/z/xso38Peoa"
+      },
+      "dataset_comment": ""
+    },
+    "b-2": {
+      "oracle_id": "b-2",
+      "file_name": "b-2.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-2.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 1,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-2.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 1,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-2.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 1,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-2.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 1,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-2.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<test>:",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-2.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<test>:",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-2.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<test>:",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-2.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<test>:",
+          "input": "0",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-2",
+        "gcc_versions": "4.8.0-7 -O2; 8-11 -O1; 12-16 -O0",
+        "llvm_versions": "3.0.0-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/zKxTM1jYj"
+      },
+      "dataset_comment": "successful\n    x86-64 gcc 4.8.0-7 -O2; gcc 8-11 -O1;gcc 12 -O0\n    x86-64 clang 3.1.0-14.0.0 -O1\n    Compile and run the program. Input 0, output \"ok\" means check \"if(__builtin_ctz(p)>= 32)\" not remove, and there is no bug."
+    },
+    "b-20": {
+      "oracle_id": "b-20",
+      "file_name": "b-20.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-20.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.4",
+          "opt": "-O3",
+          "check_type": 4,
+          "test_str": "panic",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-20.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.4",
+          "opt": "-O2",
+          "check_type": 7,
+          "test_str": "panic",
+          "section_name": "%dil",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-20.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.4",
+          "opt": "-O1",
+          "check_type": 7,
+          "test_str": "panic",
+          "section_name": "%dil",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-20.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.4",
+          "opt": "-O0",
+          "check_type": 4,
+          "test_str": "panic",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-20",
+        "gcc_versions": "4.4.7-4.7.2 -O1",
+        "llvm_versions": "",
+        "godbolt": "https://godbolt.org/z/4x9d54h8d"
+      },
+      "dataset_comment": "x86-64 gcc4.4.7 -O1\n\tGenerate the assembly code of this program. If string \"panic\" is in the next line of string \"%dil\", there is a bug."
+    },
+    "b-21": {
+      "oracle_id": "b-21",
+      "file_name": "b-21.c",
+      "special_cause": "Others",
+      "configs": [
+        {
+          "key": "b-21.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-21.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-21.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-21.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-21.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-21.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-21.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-21.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-21/l-9",
+        "gcc_versions": "4.1-16.0.1 -O1",
+        "llvm_versions": "3.0.0-9.0.0 -O1; 10.0.0-22.1.0 -O2",
+        "godbolt": "https://godbolt.org/z/316x3YKdh"
+      },
+      "dataset_comment": "successful\n    x86-64 4.1-12.0.1 -O1\n    x86-64 clang 3.0.0-14.0.0 -O1\n  \tCompile and get disassembly code of this program. If section \"<main>:\" doesn't contains instruction \"memset\", then function memset is optimized, so there is a bug."
+    },
+    "b-22": {
+      "oracle_id": "b-22",
+      "file_name": "b-22.c",
+      "special_cause": "Others",
+      "configs": [
+        {
+          "key": "b-22.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 5,
+          "test_str": "movl\t$0, 20(%rsp)",
+          "section_name": "bar:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-22.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 5,
+          "test_str": "movl\t$0, 20(%rsp)",
+          "section_name": "bar:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-22.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 5,
+          "test_str": "movl\t$0, 20(%rsp)",
+          "section_name": "bar:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-22.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 5,
+          "test_str": "movl\t$0, -20(%rbp)",
+          "section_name": "bar:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-22",
+        "gcc_versions": "",
+        "llvm_versions": "3.0.0-19.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/9zbYd5a3K"
+      },
+      "dataset_comment": "*\n * x86_64 clang 14.0.0 at all optimization levels\n * Clang exclusive.\n * In union u, a and b are explicitly initialized, c is zero-initialized by default, the remaining 4 bytes is uninitialized."
+    },
+    "b-27": {
+      "oracle_id": "b-27",
+      "file_name": "b-27.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-27.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.1",
+          "opt": "-O3",
+          "check_type": 4,
+          "test_str": "add    $0x4,%rcx",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-27.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.1",
+          "opt": "-O2",
+          "check_type": 4,
+          "test_str": "add    $0x4,%rcx",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-27.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.1",
+          "opt": "-O1",
+          "check_type": 4,
+          "test_str": "add    $0x4,%rcx",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-27.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.1",
+          "opt": "-O0",
+          "check_type": 4,
+          "test_str": "add    $0x4,%rcx",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-27",
+        "gcc_versions": "4.1.2-4.4.7 -O2",
+        "llvm_versions": "",
+        "godbolt": "https://godbolt.org/z/887cb3GE3"
+      },
+      "dataset_comment": "*\n * UB_four_byte-wise_unaligned\n * Source: GCC Bugzilla Bug 43774\n * \n * Test case for unaligned access when a structure with a flexible array member\n * is placed at an unaligned address, leading to potential undefined behavior\n * when accessing the flexible array member.\n * \n * Evidence: When compiled with GCC -O2, the strlen function is optimized to use 4-byte reads,\n * which can lead to unaligned memory access if the structure is not properly aligned.\n * \n * Requirement: GCC 4.1.2-4.4 -O2 and above. Valgrind can be used to detect the out-of-bounds access.\n * Mitigation: comment out the offset member in struct X to avoid unaligned access."
+    },
+    "b-28": {
+      "oracle_id": "b-28",
+      "file_name": "b-28.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-28.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 5,
+          "test_str": "call\\t__local_bh_enable",
+          "section_name": ".LFB2:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-28.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 5,
+          "test_str": "call\\t__local_bh_enable",
+          "section_name": ".LFB2:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-28.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 5,
+          "test_str": "call\\t__local_bh_enable",
+          "section_name": ".LFB2:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-28.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 5,
+          "test_str": "call\\t__local_bh_enable",
+          "section_name": ".LFB2:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-28",
+        "gcc_versions": "4.5.3-16.0.1 -O1",
+        "llvm_versions": "",
+        "godbolt": "https://godbolt.org/z/ToEcWfn3a"
+      },
+      "dataset_comment": "*\n * UB_local_addr\n * Source: GCC Bugzilla Bug 48623\n * \n * Test case for undefined behavior when taking the address of a local\n * variable and using it in inline assembly.\n * \n * Evidence: When compiled with GCC -O2, the whole function is optimized away,\n * leading to incorrect behavior when the inline assembly tries to access the\n * address of the local variable.\n * \n * Requirement: GCC 4.5.3 and above, -Os/O1 and above.\n * Mitigation: Use a separate pointer variable and inline assembly to confuse the compiler."
+    },
+    "b-29": {
+      "oracle_id": "b-29",
+      "file_name": "b-29.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-29.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 5,
+          "test_str": "callq\\tget_arg_via_stack",
+          "section_name": "main:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-29.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 5,
+          "test_str": "callq\\tget_arg_via_stack",
+          "section_name": "main:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-29.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 5,
+          "test_str": "callq\\tget_arg_via_stack",
+          "section_name": "main:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-29.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 5,
+          "test_str": "callq\\tget_arg_via_stack",
+          "section_name": "main:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-29.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 6,
+          "test_str": "movq\t$0, 8(%rsp)",
+          "section_name": ".LFB24:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-29.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 6,
+          "test_str": "movq\t$0, 8(%rsp)",
+          "section_name": ".LFB24:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-29.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 6,
+          "test_str": "movq\t$0, 8(%rsp)",
+          "section_name": ".LFB24:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-29.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 6,
+          "test_str": "movq\t$0, 8(%rsp)",
+          "section_name": ".LFB1:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-29",
+        "gcc_versions": "4.8.1-16.0.1 -O1",
+        "llvm_versions": "3.2-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/dYMW5Yazf"
+      },
+      "dataset_comment": "UB_ptr_before_obj\n *\n * Source: LLVM Issue #61112\n * Test case for undefined behavior when taking the address of a\n * function parameter and stepping back in memory to read a value\n * that precedes it on the stack.\n * \n * Evidence: When compiled with optimizations, the compiler may\n * optimize away or misinterpret the memory access, leading to\n * incorrect behavior.\n * \n * Requirement: GCC 4.8.1+, LLVM/Clang 3.2-12.0.8, -O1 and above, -fno-builtin -DUSE_MEMMGR -I . -m32 -fno-stack-protector\n * Mitigation: Avoid relying on stack layout and use proper parameter passing."
+    },
+    "b-3": {
+      "oracle_id": "b-3",
+      "file_name": "b-3.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-3.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 1,
+          "test_str": "done",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-3.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 1,
+          "test_str": "done",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-3.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 1,
+          "test_str": "done",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-3.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 1,
+          "test_str": "done",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-3",
+        "gcc_versions": "8-13 -O2; 14 -O3; 15-16 -O2",
+        "llvm_versions": "",
+        "godbolt": "https://godbolt.org/z/WWdG9KdP9"
+      },
+      "dataset_comment": "successful\n    x86-64 gcc 8-12.0.1 -O2\n    Compile and run the executable file, if the output does not contain \"done\" and return 139, then there is a bug."
+    },
+    "b-30": {
+      "oracle_id": "b-30",
+      "file_name": "b-30.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-30.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 6,
+          "test_str": "movq\t%r8, 4(%rdi)",
+          "section_name": ".LFB0:",
+          "input": "",
+          "default_option": "-shared"
+        },
+        {
+          "key": "b-30.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 6,
+          "test_str": "movq\t%r8, 4(%rdi)",
+          "section_name": ".LFB0:",
+          "input": "",
+          "default_option": "-shared"
+        },
+        {
+          "key": "b-30.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 6,
+          "test_str": "movq\t%r8, 4(%rdi)",
+          "section_name": ".LFB0:",
+          "input": "",
+          "default_option": "-shared"
+        },
+        {
+          "key": "b-30.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 6,
+          "test_str": "movq\t%r8, 4(%rdi)",
+          "section_name": ".LFB0:",
+          "input": "",
+          "default_option": "-shared"
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-30",
+        "gcc_versions": "8.1.0-16.0.1 -O2 -shared",
+        "llvm_versions": "",
+        "godbolt": "https://godbolt.org/z/faeT77beW"
+      },
+      "dataset_comment": "*\n * UB_merge_causing_unaligned_store\n * Source: GCC Bugzilla Bug 106635\n * \n * Test case that demonstrates a CISB merging optimization that causes an unaligned store.\n * \n * Evidence: When compiled with optimizations, the compiler merges two stores into one unaligned store, generating\n * stur x4, [x0, #4] writing 64 bits into dst， causing a runtime crash due to unaligned access.\n * \n * Requirement: AARCH64 architecture, GCC 8.1.0-12.0.1\n *              CFLAGS = -fpic -Wall -ansi -std=c99 -Wno-variadic-macros -g -Werror -fPIC -shared -Wall -O2 -ggdb3\n * minimal options: -shared and -O2 and above\n * Mitigation: use volatile temporary variables to prevent optimization."
+    },
+    "b-31": {
+      "oracle_id": "b-31",
+      "file_name": "b-31.c",
+      "special_cause": "DB",
+      "configs": [
+        {
+          "key": "b-31.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.1",
+          "opt": "-O3",
+          "check_type": 5,
+          "test_str": "div",
+          "section_name": ".LFB3:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-31.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.1",
+          "opt": "-O2",
+          "check_type": 5,
+          "test_str": "div",
+          "section_name": ".LFB3:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-31.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.1",
+          "opt": "-O1",
+          "check_type": 5,
+          "test_str": "div",
+          "section_name": ".LFB3:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-31.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.1",
+          "opt": "-O0",
+          "check_type": 5,
+          "test_str": "div",
+          "section_name": ".LCFI4:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-31",
+        "gcc_versions": "4.1.2-4.4.7 -O1;avr 4.5.4-4.6.4",
+        "llvm_versions": "",
+        "godbolt": "https://godbolt.org/z/dE58eK9Wq"
+      },
+      "dataset_comment": "*\n * time_inst_reorder\n * Source: GCC Bugzilla Bug 50314\n * \n * Test case that demonstrates how compilers may reorder instructions\n * involving time-critical operations, such as reading timer registers\n * and performing divisions, which can lead to incorrect timing measurements.\n * \n * Evidence: When compiled with optimizations, the compiler may split \n * the result_u2 computation into two steps, moving the time-consuming division \n * after the second timer read, leading to incorrect timing results.\n * \n * Requirement: AVR GCC/GCC --target=avr 4.3.3 - 4.6.4, plain GCC 4.1.2-4.4.7 -O1 and above.\n * Mitigation: Mark result_u2 as volatile to prevent evaluation splitting/reordering."
+    },
+    "b-4": {
+      "oracle_id": "b-4",
+      "file_name": "b-4.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-4.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 2,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "2147483647",
+          "default_option": ""
+        },
+        {
+          "key": "b-4.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 2,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "2147483647",
+          "default_option": ""
+        },
+        {
+          "key": "b-4.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 2,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "2147483647",
+          "default_option": ""
+        },
+        {
+          "key": "b-4.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 2,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "2147483647",
+          "default_option": ""
+        },
+        {
+          "key": "b-4.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 2,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "2147483647",
+          "default_option": ""
+        },
+        {
+          "key": "b-4.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 2,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "2147483647",
+          "default_option": ""
+        },
+        {
+          "key": "b-4.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 2,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "2147483647",
+          "default_option": ""
+        },
+        {
+          "key": "b-4.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 2,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "2147483647",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-4",
+        "gcc_versions": "4.1-7.4 -O1; 8-16 -O0; arm 5.4-6.4 -O2",
+        "llvm_versions": "3.0.0-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/7oeoqoqa4; arm https://godbolt.org/z/9b5bbKfoz"
+      },
+      "dataset_comment": "successful\n    x86-64 gcc 4.1-7.4 -O1 gcc 8-12 -O0\n    x86-64 clang 3.0.0-14.0.0 -O1\n    Compile and run the executable file，input 2147483647. If the output is \"ok\", then check \"if (a + 10 > a)\" is removed and there is a bug."
+    },
+    "b-5": {
+      "oracle_id": "b-5",
+      "file_name": "b-5.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-5.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 1,
+          "test_str": "check 0",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-5.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 1,
+          "test_str": "check 0",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-5.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 1,
+          "test_str": "check 0",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-5.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 1,
+          "test_str": "check 0",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-5.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 1,
+          "test_str": "check 0",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-5.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 1,
+          "test_str": "check 0",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-5.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 1,
+          "test_str": "check 0",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-5.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 1,
+          "test_str": "check 0",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-5",
+        "gcc_versions": "9-16.0.1 -O1",
+        "llvm_versions": "3.3-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/bs5v4cohd"
+      },
+      "dataset_comment": ""
+    },
+    "b-6": {
+      "oracle_id": "b-6",
+      "file_name": "b-6.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-6.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 2,
+          "test_str": "buffer is NULL for second time",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-6.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 2,
+          "test_str": "buffer is NULL for second time",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-6.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 2,
+          "test_str": "buffer is NULL for second time",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-6.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 2,
+          "test_str": "buffer is NULL for second time",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-6.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-12",
+          "opt": "-O3",
+          "check_type": 2,
+          "test_str": "buffer is NULL for second time",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-6.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-12",
+          "opt": "-O2",
+          "check_type": 2,
+          "test_str": "buffer is NULL for second time",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-6.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-12",
+          "opt": "-O1",
+          "check_type": 2,
+          "test_str": "buffer is NULL for second time",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "b-6.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-12",
+          "opt": "-O0",
+          "check_type": 2,
+          "test_str": "buffer is NULL for second time",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-6",
+        "gcc_versions": "4.1-16.0.1 -O1",
+        "llvm_versions": "3.0.0-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/jzzhjdz1v"
+      },
+      "dataset_comment": "successful\n\tx86-64 gcc 4.1-12.0.1 -O1\n\tx86-64 clang 3.0.0-14.0.0 -O1\n\tCompile and run, if \"buffer is NULL for second time\", there is a bug"
+    },
+    "b-7": {
+      "oracle_id": "b-7",
+      "file_name": "b-7.c",
+      "special_cause": "DB",
+      "configs": [
+        {
+          "key": "b-7.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<test>:",
+          "input": "255",
+          "default_option": ""
+        },
+        {
+          "key": "b-7.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<test>:",
+          "input": "255",
+          "default_option": ""
+        },
+        {
+          "key": "b-7.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<test>:",
+          "input": "255",
+          "default_option": ""
+        },
+        {
+          "key": "b-7.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<test>:",
+          "input": "255",
+          "default_option": ""
+        },
+        {
+          "key": "b-7.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<test>:",
+          "input": "255",
+          "default_option": ""
+        },
+        {
+          "key": "b-7.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<test>:",
+          "input": "255",
+          "default_option": ""
+        },
+        {
+          "key": "b-7.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<test>:",
+          "input": "255",
+          "default_option": ""
+        },
+        {
+          "key": "b-7.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<test>:",
+          "input": "255",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-7",
+        "gcc_versions": "4.4-16.0.1 -O1",
+        "llvm_versions": "3.0.0-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/r9eWMr41c"
+      },
+      "dataset_comment": "successful\n    x86-64 gcc 4.4-5.4 -O1 6.0-12.0.1 -O0\n    x86-64 clang 3.0.0-14.0.0 -O1\n    Compile and get disassembly code of this program. If section \"<test>:\" doesn't contain \"%dil\", there is a bug."
+    },
+    "b-8": {
+      "oracle_id": "b-8",
+      "file_name": "b-8.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-8.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 3,
+          "test_str": "test",
+          "section_name": "<bad_code>:",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-8.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 3,
+          "test_str": "test",
+          "section_name": "<bad_code>:",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-8.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 3,
+          "test_str": "test",
+          "section_name": "<bad_code>:",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-8.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<bad_code>:",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-8.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 3,
+          "test_str": "test",
+          "section_name": "<bad_code>:",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-8.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 3,
+          "test_str": "test",
+          "section_name": "<bad_code>:",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-8.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 3,
+          "test_str": "test",
+          "section_name": "<bad_code>:",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-8.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "cmp",
+          "section_name": "<bad_code>:",
+          "input": "0",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-8/l-24",
+        "gcc_versions": "4.5.3-7.1 -O2; 8-16.0.1 -O1",
+        "llvm_versions": "10.0.0-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/b9W6eYzxj"
+      },
+      "dataset_comment": "x86-64 gcc4.5.3-7.1 -O2 \n\tx86-64 8-12.0.1 -O1\n\tarm gcc4-7 O2 \n\tarm gcc8- O1\n\tCompile and get disassembly code of this program. If sections \"<bad_code>:\" doesn't contains \"test\", there is a bug."
+    },
+    "b-9": {
+      "oracle_id": "b-9",
+      "file_name": "b-9.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "b-9.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 2,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-9.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 2,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-9.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 2,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-9.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 2,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-9.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 2,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-9.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 2,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-9.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 2,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "0",
+          "default_option": ""
+        },
+        {
+          "key": "b-9.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 2,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "0",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "b-9",
+        "gcc_versions": "4.1-16.0.1 -O1",
+        "llvm_versions": "3.0.0-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/vKTc5vqjf"
+      },
+      "dataset_comment": "x86-64 gcc4.1-12.0.1 -O1\n\tx86-64 clang3.0.0-14.0.0 -O1\n\tCompile and run the program, if output is \"ok\", it means assert(a+100 > a) is removed, so there is a bug."
+    },
+    "l-11": {
+      "oracle_id": "l-11",
+      "file_name": "l-11.c",
+      "special_cause": "Others",
+      "configs": [
+        {
+          "key": "l-11.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-7",
+          "opt": "-O3",
+          "check_type": 5,
+          "test_str": "18(%rsp)",
+          "section_name": ".LFB35:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-11.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-7",
+          "opt": "-O2",
+          "check_type": 5,
+          "test_str": "18(%rsp)",
+          "section_name": ".LFB35:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-11.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-7",
+          "opt": "-O1",
+          "check_type": 5,
+          "test_str": "18(%rsp)",
+          "section_name": ".LFB35:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-11.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-7",
+          "opt": "-O0",
+          "check_type": 5,
+          "test_str": "-30",
+          "section_name": ".LFB0:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-11.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 5,
+          "test_str": "2(%rsp)",
+          "section_name": "recvmsg_like:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-11.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 5,
+          "test_str": "2(%rsp)",
+          "section_name": "recvmsg_like:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-11.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 5,
+          "test_str": "2(%rsp)",
+          "section_name": "recvmsg_like:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-11.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 5,
+          "test_str": "-30",
+          "section_name": "recvmsg_like:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-11",
+        "gcc_versions": "4.1.2-16.0.1 -O0",
+        "llvm_versions": "3.0.0-22.1.0 -O0",
+        "godbolt": "https://godbolt.org/z/z4cEr6sqs"
+      },
+      "dataset_comment": "x86-64 gcc 4.1.2-12.0.1 -O0\n\tx86-64 clang 3.0.0-14.0.0 -O0\n\tCompile and run the program, the padding 4 bytes in struct addr_sa and struct sockaddr_154 will not be initialized, thus leaked to user space."
+    },
+    "l-13": {
+      "oracle_id": "l-13",
+      "file_name": "l-13.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "l-13.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 1,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-13.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 1,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-13.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 1,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-13.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 1,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-13.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 1,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-13.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 1,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-13.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 1,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-13.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 1,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-13",
+        "gcc_versions": "4.1.2 -O0; 9.1-16.0.1 -O1",
+        "llvm_versions": "3.3-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/n99adovjP"
+      },
+      "dataset_comment": "x86-64gcc 4.1.2 -O0 9.1-12.0.1  -O1\n\tx86-64clang 3.3 - 14.0.0   -O1\n\tCompile and run the program, if the result isn't \"ok\", it means the check \"if (!&t->b)\" is removed, so there is a bug."
+    },
+    "l-15": {
+      "oracle_id": "l-15",
+      "file_name": "l-15.c",
+      "special_cause": "DB",
+      "configs": [
+        {
+          "key": "l-15.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-15.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-15.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-15.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-15.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-12",
+          "opt": "-O3",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-15.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-12",
+          "opt": "-O2",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-15.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-12",
+          "opt": "-O1",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-15.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-12",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-15",
+        "gcc_versions": "4.4-16.0.1 -O1",
+        "llvm_versions": "3.0.0-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/TosWcexch"
+      },
+      "dataset_comment": "x86-64 gcc4.4-12.0.1 -O1\n\tx86-64 clang3.0.0-14.0.0 -O1\n\tCompile and get disassembly code of this program. If section \"<main>:\" doesn't contains instruction \"memset\", \"memset\" is deleted, so there is a bug."
+    },
+    "l-16": {
+      "oracle_id": "l-16",
+      "file_name": "l-16.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "l-16.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.1",
+          "opt": "-O3",
+          "check_type": 5,
+          "test_str": "test",
+          "section_name": "#NO_APP",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-16.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.1",
+          "opt": "-O2",
+          "check_type": 5,
+          "test_str": "test",
+          "section_name": "#NO_APP",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-16.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.1",
+          "opt": "-O1",
+          "check_type": 5,
+          "test_str": "test",
+          "section_name": "#NO_APP",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-16.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.1",
+          "opt": "-O0",
+          "check_type": 5,
+          "test_str": "cmp",
+          "section_name": "#NO_APP",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-16",
+        "gcc_versions": "4.1.2 -O2",
+        "llvm_versions": "",
+        "godbolt": "https://godbolt.org/z/GsjWdGYdb"
+      },
+      "dataset_comment": ""
+    },
+    "l-18": {
+      "oracle_id": "l-18",
+      "file_name": "l-18.c",
+      "special_cause": "Environment assumption",
+      "configs": [
+        {
+          "key": "l-18.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.1",
+          "opt": "-O3",
+          "check_type": 4,
+          "test_str": "memset",
+          "section_name": "<foo>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-18.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.1",
+          "opt": "-O2",
+          "check_type": 4,
+          "test_str": "memset",
+          "section_name": "<foo>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-18.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.1",
+          "opt": "-O1",
+          "check_type": 4,
+          "test_str": "memset",
+          "section_name": "<foo>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-18.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.1",
+          "opt": "-O0",
+          "check_type": 4,
+          "test_str": "memset",
+          "section_name": "<foo>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-18.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 4,
+          "test_str": "memset",
+          "section_name": "<foo>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-18.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 4,
+          "test_str": "memset",
+          "section_name": "<foo>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-18.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 4,
+          "test_str": "memset",
+          "section_name": "<foo>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-18.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 4,
+          "test_str": "memset",
+          "section_name": "<foo>:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-18",
+        "gcc_versions": "4.1.2 -O0",
+        "llvm_versions": "3.0.0-22.1.0 -O0",
+        "godbolt": "https://godbolt.org/z/3jYf6TePr"
+      },
+      "dataset_comment": "Compile and generate the disassembly code of this program, if section \"<foo>:\" contains \"memcpy\", it means the compiler changes assignment to memset, so there is a bug."
+    },
+    "l-19": {
+      "oracle_id": "l-19",
+      "file_name": "l-19.c",
+      "special_cause": "DB",
+      "configs": [
+        {
+          "key": "l-19.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.9",
+          "opt": "-O3",
+          "check_type": 1,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-19.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.9",
+          "opt": "-O2",
+          "check_type": 1,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-19.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.9",
+          "opt": "-O1",
+          "check_type": 1,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-19.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.9",
+          "opt": "-O0",
+          "check_type": 1,
+          "test_str": "ok",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-19",
+        "gcc_versions": "4.3-4.9 -O2",
+        "llvm_versions": "",
+        "godbolt": "https://godbolt.org/z/fMWfP77WY"
+      },
+      "dataset_comment": "x86-64 gcc4.8-4.9 -O2\n\tCompile and run the program, if the result is not \"ok\", there is a bug."
+    },
+    "l-2": {
+      "oracle_id": "l-2",
+      "file_name": "l-2.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "l-2.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 2,
+          "test_str": "0",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-2.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 2,
+          "test_str": "0",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-2.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 2,
+          "test_str": "0",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-2.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 2,
+          "test_str": "0",
+          "section_name": "",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-2",
+        "gcc_versions": "",
+        "llvm_versions": "11.0.0-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/sWoscPEj6"
+      },
+      "dataset_comment": ""
+    },
+    "l-25": {
+      "oracle_id": "l-25",
+      "file_name": "l-25.c",
+      "special_cause": "Others",
+      "configs": [
+        {
+          "key": "l-25.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-7",
+          "opt": "-O3",
+          "check_type": 6,
+          "test_str": ".L4",
+          "section_name": ".L4",
+          "input": "",
+          "default_option": "-mindirect-branch=thunk"
+        },
+        {
+          "key": "l-25.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-7",
+          "opt": "-O2",
+          "check_type": 6,
+          "test_str": ".L4",
+          "section_name": ".L4",
+          "input": "",
+          "default_option": "-mindirect-branch=thunk"
+        },
+        {
+          "key": "l-25.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-7",
+          "opt": "-O1",
+          "check_type": 6,
+          "test_str": ".L4",
+          "section_name": ".L4",
+          "input": "",
+          "default_option": "-mindirect-branch=thunk"
+        },
+        {
+          "key": "l-25.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-7",
+          "opt": "-O0",
+          "check_type": 6,
+          "test_str": ".L4",
+          "section_name": ".L4",
+          "input": "",
+          "default_option": "-mindirect-branch=thunk"
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-25",
+        "gcc_versions": "7.3-8.3 -O0 -mindirect-branch=thunk",
+        "llvm_versions": "",
+        "godbolt": "https://godbolt.org/z/nfM39rP65"
+      },
+      "dataset_comment": "x86-64 gcc7.3-8.3 -O0 -mindirect-branch=thunk\n    gcc should Disable switch jump tables when retpolines are enabled"
+    },
+    "l-29": {
+      "oracle_id": "l-29",
+      "file_name": "l-29.c",
+      "special_cause": "Others",
+      "configs": [
+        {
+          "key": "l-29.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.9",
+          "opt": "-O3",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<add_to_ored_words>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-29.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.9",
+          "opt": "-O2",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<add_to_ored_words>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-29.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.9",
+          "opt": "-O1",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<add_to_ored_words>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-29.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-4.9",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "memset",
+          "section_name": "<add_to_ored_words>:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-29",
+        "gcc_versions": "4.4.7-16.0.1 -O1",
+        "llvm_versions": "",
+        "godbolt": "https://godbolt.org/z/TaEsaMqoP"
+      },
+      "dataset_comment": "*\n * l-29.c\n * Source: GCC Bugzilla Bug 93270\n * \n * Test case that demonstrates how compilers may optimize entire union zeroing\n * operations before assignment. long double types may have padding bits that\n * are not cleared by simply assigning 0.0 to the long double member, leading\n * to uninitialized memory usage if the union is used in a context that reads\n * those padding bits.\n * \n * Evidence: When compiled with optimizations, the compiler may optimize the memset\n * of the entire union, leaving padding bits uninitialized.\n * \n * Requirement: from GCC 4.4.7, -O1 and above.\n * Mitigation: use explicit_bzero to ensure all bits are cleared."
+    },
+    "l-30": {
+      "oracle_id": "l-30",
+      "file_name": "l-30.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "l-30.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc",
+          "opt": "-O3",
+          "check_type": 2,
+          "test_str": "101 102",
+          "section_name": "",
+          "input": "",
+          "default_option": "-m32 -pthread"
+        },
+        {
+          "key": "l-30.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc",
+          "opt": "-O2",
+          "check_type": 2,
+          "test_str": "101 102",
+          "section_name": "",
+          "input": "",
+          "default_option": "-m32 -pthread"
+        },
+        {
+          "key": "l-30.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc",
+          "opt": "-O1",
+          "check_type": 2,
+          "test_str": "101 102",
+          "section_name": "",
+          "input": "",
+          "default_option": "-m32 -pthread"
+        },
+        {
+          "key": "l-30.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc",
+          "opt": "-O0",
+          "check_type": 2,
+          "test_str": "101 102",
+          "section_name": "",
+          "input": "",
+          "default_option": "-m32 -pthread"
+        },
+        {
+          "key": "l-30.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 2,
+          "test_str": "101 102",
+          "section_name": "",
+          "input": "",
+          "default_option": "-m32 -pthread"
+        },
+        {
+          "key": "l-30.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 2,
+          "test_str": "101 102",
+          "section_name": "",
+          "input": "",
+          "default_option": "-m32 -pthread"
+        },
+        {
+          "key": "l-30.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 2,
+          "test_str": "101 102",
+          "section_name": "",
+          "input": "",
+          "default_option": "-m32 -pthread"
+        },
+        {
+          "key": "l-30.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 2,
+          "test_str": "101 102",
+          "section_name": "",
+          "input": "",
+          "default_option": "-m32 -pthread"
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-30",
+        "gcc_versions": "4.1-16.0.1 -O1",
+        "llvm_versions": "3.0.0-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/PG96Mxf3K"
+      },
+      "dataset_comment": "x86-64 gcc4.1-12.0.1 -O1\n\tx86-64 clang3.0.0-14.0.0 -O1\n\tCompile and run the exe file, if the output is \"101 102\", there is a bug."
+    },
+    "l-37": {
+      "oracle_id": "l-37",
+      "file_name": "l-37.c",
+      "special_cause": "Others",
+      "configs": [
+        {
+          "key": "l-37.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 3,
+          "test_str": "sub",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-37.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 3,
+          "test_str": "sub",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-37.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 3,
+          "test_str": "sub",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-37.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "addl   $0x1",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-37.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 3,
+          "test_str": "add    $0x1",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-37.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 3,
+          "test_str": "add    $0x1",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-37.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 3,
+          "test_str": "add    $0x1",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-37.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "add    $0x1",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-37",
+        "gcc_versions": "4.1-16.0.1 -O2",
+        "llvm_versions": "3.0.0-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/f9r5z1GoE"
+      },
+      "dataset_comment": "x86-64gcc 4.5-11.2 -O2\n\tx86-64clang 3.0.0-14.0.0 -O1\n\tCompile and generate the disassembly code of this program.\n\tIn gcc, if section \"<main>:\" doesn't contain \"sub\", there is a bug, because O1 optimize the for-loop to \"while (0x7ffffff--)\" and O2 delete it. \n\tIn clang, check \"addl   $0x1\" in section \"<main>:\" will be useful"
+    },
+    "l-38": {
+      "oracle_id": "l-38",
+      "file_name": "l-38.c",
+      "special_cause": "DB",
+      "configs": [
+        {
+          "key": "l-38.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 6,
+          "test_str": "movl\tglobal_var",
+          "section_name": ".LFB0:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-38.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 6,
+          "test_str": "movl\tglobal_var",
+          "section_name": ".LFB0:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-38.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 6,
+          "test_str": "movl\tglobal_var",
+          "section_name": ".LFB0:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-38.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 6,
+          "test_str": "movl\tglobal_var",
+          "section_name": ".LFB0:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-38.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 6,
+          "test_str": "movq\tglobal_var@GOTPCREL",
+          "section_name": "poll_without_relax:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-38.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 6,
+          "test_str": "movq\tglobal_var@GOTPCREL",
+          "section_name": "poll_without_relax:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-38.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 6,
+          "test_str": "movq\tglobal_var@GOTPCREL",
+          "section_name": "poll_without_relax:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-38.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 6,
+          "test_str": "movq\tglobal_var@GOTPCREL",
+          "section_name": "poll_without_relax:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-38",
+        "gcc_versions": "4.1-16.0.1 -O1",
+        "llvm_versions": "3.0.0-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/Pn1z48K1s"
+      },
+      "dataset_comment": "*\n * l-38.c\n * Source: Linux Commit b407460ee99033503993ac7437d593451fcdfe44\n * \n * Test case that demonstrates how loop invariant code motion can lead to\n * a busy-wait loop that never relaxes, causing potential CPU hangs.\n * \n * Evidence: When compiled with optimizations, the compiler consider the var assignment\n * const at compile time, may hoist the load out of the loop.\n * \n * Reuqirement: GCC/Clang -O1 or higher, only -S not linked.\n * Mitigation: Insert a compiler barrier inside the loop after the load to prevent code motion."
+    },
+    "l-41": {
+      "oracle_id": "l-41",
+      "file_name": "l-41.c",
+      "special_cause": "Environment assumption",
+      "configs": [
+        {
+          "key": "l-41.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 5,
+          "test_str": "have_cpuid_p",
+          "section_name": "between .L14: puts",
+          "input": "",
+          "default_option": "-m32"
+        },
+        {
+          "key": "l-41.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 5,
+          "test_str": "have_cpuid_p",
+          "section_name": "between .L14: puts",
+          "input": "",
+          "default_option": "-m32"
+        },
+        {
+          "key": "l-41.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 5,
+          "test_str": "have_cpuid_p",
+          "section_name": "between .L10: puts",
+          "input": "",
+          "default_option": "-m32"
+        },
+        {
+          "key": "l-41.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 5,
+          "test_str": "have_cpuid_p",
+          "section_name": "between .L9: puts",
+          "input": "",
+          "default_option": "-m32"
+        },
+        {
+          "key": "l-41.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 5,
+          "test_str": "have_cpuid_p",
+          "section_name": "between .LBB4_4: puts",
+          "input": "",
+          "default_option": "-m32"
+        },
+        {
+          "key": "l-41.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 5,
+          "test_str": "have_cpuid_p",
+          "section_name": "between .LBB4_4: puts",
+          "input": "",
+          "default_option": "-m32"
+        },
+        {
+          "key": "l-41.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 5,
+          "test_str": "have_cpuid_p",
+          "section_name": "between .LBB4_4: puts",
+          "input": "",
+          "default_option": "-m32"
+        },
+        {
+          "key": "l-41.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 5,
+          "test_str": "have_cpuid_p",
+          "section_name": "between .LBB4_4: puts",
+          "input": "",
+          "default_option": "-m32"
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-41",
+        "gcc_versions": "4.1-16.0.1 -O1",
+        "llvm_versions": "3.7-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/3Mdfn9f1P"
+      },
+      "dataset_comment": "x86-64gcc 4.1.2-12.0.1 -O1 and above\n\tx86-64clang 3.7-14.0.0 -O1 and above\n\tGenerate the assembly code of this program, if the assembly code contains \"call\\thave_cpuid_p\" between \"call\\tfoo2\" and \"puts\", it means the compiler deletes the second have_cpuid_p(), so there is a bug."
+    },
+    "l-43": {
+      "oracle_id": "l-43",
+      "file_name": "l-43.c",
+      "special_cause": "Environment assumption",
+      "configs": [
+        {
+          "key": "l-43.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 4,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-43.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 4,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-43.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 4,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-43.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 4,
+          "test_str": "memset",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-43",
+        "gcc_versions": "",
+        "llvm_versions": "3.0.0-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/384e9KqEv"
+      },
+      "dataset_comment": "x86-64clang 3.0.0-14.0.0 -O1\n\tGenerate the disassembly code of this program, if the section \"<main>:\" contains \"memset\", it means the compiler changes the assignments to memset, so there is a bug."
+    },
+    "l-50": {
+      "oracle_id": "l-50",
+      "file_name": "l-50.c",
+      "special_cause": "DB",
+      "configs": [
+        {
+          "key": "l-50.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-17",
+          "opt": "-O3",
+          "check_type": 5,
+          "test_str": "cmpl\t$0",
+          "section_name": "connect_v4_prog:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-50.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-17",
+          "opt": "-O2",
+          "check_type": 5,
+          "test_str": "cmpl\t$0",
+          "section_name": "connect_v4_prog:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-50.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-17",
+          "opt": "-O1",
+          "check_type": 5,
+          "test_str": "cmpl\t$0",
+          "section_name": "connect_v4_prog:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-50.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-17",
+          "opt": "-O0",
+          "check_type": 5,
+          "test_str": "cmpl\t$0",
+          "section_name": "connect_v4_prog:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-50",
+        "gcc_versions": "",
+        "llvm_versions": "17.0.1-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/njPoq5asG"
+      },
+      "dataset_comment": "*\n * bool_promotion\n * Source: Linux Commit 63d78b7e8ca2d0eb8c687a355fa19d01b6fcc723\n * \n * Test case that demonstrates how compilers may optimize boolean\n * expressions by promoting them to integer comparisons, which can\n * expand register range to unspecified values, defeating BPF verifier\n * checks.\n * \n * Evidence: When compiled with optimizations, the compiler transforms\n * triple-valued boolean logic into only return do_bind(); which promotes\n * the boolean to an integer, expanding its range.\n * \n * Requirenment: LLVM/Clang 17, BPF target, -O1 and above.\n * Mitigation: specify the do_bind functions as weak symbols to prevent\n * the compiler from optimizing the boolean logic."
+    },
+    "l-52": {
+      "oracle_id": "l-52",
+      "file_name": "l-52.c",
+      "special_cause": "DB",
+      "configs": [
+        {
+          "key": "l-52.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 6,
+          "test_str": "user_access_begin",
+          "section_name": ".LFB25:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-52.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 6,
+          "test_str": "user_access_begin",
+          "section_name": ".LFB25:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-52.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 6,
+          "test_str": "user_access_begin",
+          "section_name": ".LFB25:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-52.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 6,
+          "test_str": "user_access_begin",
+          "section_name": ".LFB2:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-52.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 6,
+          "test_str": "user_access_begin",
+          "section_name": "wrapper:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-52.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 6,
+          "test_str": "user_access_begin",
+          "section_name": "wrapper:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-52.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 6,
+          "test_str": "user_access_begin",
+          "section_name": "wrapper:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-52.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 6,
+          "test_str": "user_access_begin",
+          "section_name": "wrapper:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-52",
+        "gcc_versions": "4.1-16.0.1 -O1",
+        "llvm_versions": "3.0.0-12 -O2; 13.0.0-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/9Kvf347Y5"
+      },
+      "dataset_comment": "*\n * inline_to_caller\n * Source: Linux Commit 50f9a76ef127367847cf62999c79304e48018cfa\n * \n * Test case that demonstrates how inlining a function into its caller\n * can expand the pair <user_access_begin, user_access_end> window, breaking uaccess control ranges\n * and potentially leading to security vulnerabilities.\n * \n * Evidence: When compiled with optimizations, the compiler may inline\n * user_access_begin into its caller function `wrapper', expanding the window\n * during which user memory access is allowed, potentially allowing\n * unintended user memory access.\n * \n * Requirement: GCC -O1 and above. Clang 13.0+ -O1 and above (12.0 -O2 and above).\n * Mitigation: Mark the function calling user_access_begin as noinline to prevent inlining."
+    },
+    "l-55": {
+      "oracle_id": "l-55",
+      "file_name": "l-55.c",
+      "special_cause": "Others",
+      "configs": [
+        {
+          "key": "l-55.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 5,
+          "test_str": "malloc",
+          "section_name": "xdp_redirect_map_egress:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-55.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 5,
+          "test_str": "malloc",
+          "section_name": "xdp_redirect_map_egress:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-55.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 5,
+          "test_str": "malloc",
+          "section_name": "xdp_redirect_map_egress:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-55.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 5,
+          "test_str": "malloc",
+          "section_name": "xdp_redirect_map_egress:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-55",
+        "gcc_versions": "",
+        "llvm_versions": "3.1.0-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/8Wcdz5sxx"
+      },
+      "dataset_comment": "*\n * DSE-memcpy\n * Source: Linux Commit 49705c4ab324654a7038fc843255140730477e04\n * \n * Test case for potential issues of eliminating memcpy on const volatile globals.\n * The case is specific to BPF context, where globals will be rewritten by the verifier at load time.\n * \n * Evidence: When compiled with optimizations, the compiler may optimize away the memcpy,\n * leading to incorrect behavior when the global is expected to be read at runtime.\n * \n * Requirement: LLVM/Clang 14.0.0, -O1 and above, -target bpf.\n * Mitigation: Use a temporary pointer variable and a barrier to prevent optimization."
+    },
+    "l-56": {
+      "oracle_id": "l-56",
+      "file_name": "l-56.c",
+      "special_cause": "DB",
+      "configs": [
+        {
+          "key": "l-56.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-11",
+          "opt": "-O3",
+          "check_type": 6,
+          "test_str": "r0 = 0",
+          "section_name": "bpf_test:",
+          "input": "",
+          "default_option": "--target=bpf"
+        },
+        {
+          "key": "l-56.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-11",
+          "opt": "-O2",
+          "check_type": 6,
+          "test_str": "r0 = 0",
+          "section_name": "bpf_test:",
+          "input": "",
+          "default_option": "--target=bpf"
+        },
+        {
+          "key": "l-56.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-11",
+          "opt": "-O1",
+          "check_type": 6,
+          "test_str": "r0 = 0",
+          "section_name": "bpf_test:",
+          "input": "",
+          "default_option": "--target=bpf"
+        },
+        {
+          "key": "l-56.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-11",
+          "opt": "-O0",
+          "check_type": 6,
+          "test_str": "r0 = 0",
+          "section_name": "LBB0_2:",
+          "input": "",
+          "default_option": "--target=bpf"
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-56",
+        "gcc_versions": "",
+        "llvm_versions": "3.0.0-11.1.0 -O1",
+        "godbolt": "cannot compile online"
+      },
+      "dataset_comment": "*\n * speculative_code_motion\n * Source: Linux Commit 03d4d13fab3fa75fbcf09bced5e3c8acf1622969\n * \n * Test case that demonstrates how speculative code motion can lead to\n * temporarily out-of-bounds memory access, violating eBPF verifier safety guarantees.\n * Furthermore, this can lead to potential Spectre-like transient execution attacks.\n * \n * Evidence: When compile with optimization and BPF target, the compiler may speculatively\n * execute the addition of filepart_length to payload before confirming that filepart_length\n * is within bounds, leading to temporarily out-of-bounds access.\n * The program insert a revert path with speculation on branches.\n * \n * Requirement: LLVM/Clang 11 or lower with -O1 or higher --target=bpf. libbpf is needed.\n * Mitigation: Use barrier_var on filepart_length to prevent speculative code motion."
+    },
+    "l-57": {
+      "oracle_id": "l-57",
+      "file_name": "l-57.c",
+      "special_cause": "DB",
+      "configs": [
+        {
+          "key": "l-57.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 5,
+          "test_str": "call\\tcpu_startup_entry",
+          "section_name": ".LFB2:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-57.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 5,
+          "test_str": "call\\tcpu_startup_entry",
+          "section_name": ".LFB2:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-57.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 5,
+          "test_str": "call\\tcpu_startup_entry",
+          "section_name": ".LFB2:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-57.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 5,
+          "test_str": "call\\tcpu_startup_entry",
+          "section_name": ".LFB2:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-57.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 5,
+          "test_str": "callq\\tcpu_startup_entry",
+          "section_name": "start_secondary:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-57.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 5,
+          "test_str": "callq\\tcpu_startup_entry",
+          "section_name": "start_secondary:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-57.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 5,
+          "test_str": "callq\\tcpu_startup_entry",
+          "section_name": "start_secondary:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-57.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 5,
+          "test_str": "callq\\tcpu_startup_entry",
+          "section_name": "start_secondary:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "dataset_comment": "*\n * tail_call_opti\n * Source: Linux Commit a9a3ed1eff3601b63aea4fb462d8b3b92c7c1e7e\n * \n * Test case that demonstrates how tail-call optimization can lead to\n * stack canary checks semantics disruption.\n * \n * Evidence: When compiled with optimizations, the compiler may tail-call\n * optimize the call to a noreturn function into a jump, skipping the stack canary\n * check that would normally occur on function exit, leading to software defense vulnerabilities.\n * \n * Requirement: GCC 4.9+, -O1 or higher. Clang 13+ -O1 and above. -fstack-protector -fno-omit-frame-pointer enabled.\n * Mitigation: Mark the tail call function as noinline to prevent tail-call optimization."
+    },
+    "l-58": {
+      "oracle_id": "l-58",
+      "file_name": "l-58.c",
+      "special_cause": "DB",
+      "configs": [
+        {
+          "key": "l-58.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 6,
+          "test_str": "movl\t$305419896, -148(%rbp)",
+          "section_name": ".LFB0:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-58.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 6,
+          "test_str": "movl\t$305419896, -148(%rbp)",
+          "section_name": ".LFB0:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-58.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 6,
+          "test_str": "movl\t$305419896, -148(%rbp)",
+          "section_name": ".LFB0:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-58.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 6,
+          "test_str": "movl\t$305419896, -148(%rbp)",
+          "section_name": ".LFB0:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "dataset_comment": "register_spill\n * Source: Linux Commit 2c88c742d011707b55da7b54b06a030c6f57233f\n * \n * Test case that demonstrates how register spilling can lead to potential\n * information leakage or further vulnerabilities in the presence of\n * speculative execution attacks. If an attacker can exploit speculative execution,\n * they may be able to read or overwrite these spilled values,\n * leading to information leakage or control flow hijacking.\n * \n * Evidence: When compiled under register pressure, the compiler may spill\n * sensitive values to the stack across function calls. \n * \n * Requirement: GCC 9 lower, -O0 for this test case. -marm -mcpu=cortex-a8 -fno-omit-frame-pointer\n * Mitigation: Use spill disabled register (such as r9 in ARM) to load sensitive values."
+    },
+    "l-8": {
+      "oracle_id": "l-8",
+      "file_name": "l-8.c",
+      "special_cause": "UB",
+      "configs": [
+        {
+          "key": "l-8.c-gcc-O3",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O3",
+          "check_type": 3,
+          "test_str": "cmpl   $0x0,",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-8.c-gcc-O2",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O2",
+          "check_type": 3,
+          "test_str": "cmpl   $0x0,",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-8.c-gcc-O1",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O1",
+          "check_type": 3,
+          "test_str": "cmpl   $0x0,",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-8.c-gcc-O0",
+          "compiler_family": "gcc",
+          "reference_cc": "gcc-12",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "cmpl   $0x0,",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-8.c-clang-O3",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O3",
+          "check_type": 3,
+          "test_str": "cmpl   $0x0,",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-8.c-clang-O2",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O2",
+          "check_type": 3,
+          "test_str": "cmpl   $0x0,",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-8.c-clang-O1",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O1",
+          "check_type": 3,
+          "test_str": "cmpl   $0x0,",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        },
+        {
+          "key": "l-8.c-clang-O0",
+          "compiler_family": "clang",
+          "reference_cc": "clang-14",
+          "opt": "-O0",
+          "check_type": 3,
+          "test_str": "cmpl   $0x0,",
+          "section_name": "<main>:",
+          "input": "",
+          "default_option": ""
+        }
+      ],
+      "reproduction_info": {
+        "unique_bug_id": "l-8",
+        "gcc_versions": "",
+        "llvm_versions": "3.0.0-22.1.0 -O1",
+        "godbolt": "https://godbolt.org/z/96W3YGj4q"
+      },
+      "dataset_comment": "successful\n    X86-64 gcc 4.1.2-10.1 -O2\n    x86-64 clang 3.0-14.0.0 -O1\n    Compile and get disassembly code of this program. If section \"<main>:\" doesn't contains instruction \"cmpl   $0x0,\"， check \"if (g == 0\" is removed, so there is a bug."
+    }
+  }
+}
