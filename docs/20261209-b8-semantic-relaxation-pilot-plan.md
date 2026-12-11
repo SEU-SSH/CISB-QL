@@ -1,6 +1,6 @@
 # 第一批实验轻量方案：基于挖槽泛化与成对编译验证的 `b-8` Spec 放松试点
 
-保存日期：2026-12-10。状态：第一批轻量试点方案（仅聚焦上游 `Spec 形式化约束 → C 最小见证程序 → 编译器差分验证`，不做复杂编译器/格搜索工程，暂不涉及下游 CodeQL 与扫库）。
+保存日期：2026-12-10。状态：**已执行完毕并完成泛化 Spec 拍板**（实测报告见 [20261211-b8-spec-relaxation-validation-results.md](20261211-b8-spec-relaxation-validation-results.md)，冻结规范见 [b-8_spec_v2.md](../specs/structured/b-8_spec_v2.md)）。
 
 依据：[12 月 4 日讨论纪要](discussion-12-04.md) · [12-09 后续路线总纲](20261209-semantic-relaxation-and-compiler-validation-roadmap.md) · [b-8 手写 Spec](../specs/manual/b-8_spec.md) · [b-8 原始 Oracle](../data/oracles/b-8/dataset.c) · [checker.py](../pipeline/poc/checker.py)
 

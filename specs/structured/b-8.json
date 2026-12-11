@@ -1,0 +1,238 @@
+{
+  "case_id": "b-8",
+  "status": "frozen_v2",
+  "decision_policy": "union_across_compilers (GCC 13.3 -O1/-O2 OR Clang 18.1 -O1/-O2)",
+  "validated_spec_doc": "specs/structured/b-8_spec_v2.md",
+  "title": "解引用（非空前提）后的冗余空指针检查消除",
+  "oracle_ref": "data/oracles/b-8/dataset.c",
+  "compiler_pair": {
+    "control_flags": ["-O1", "-fno-delete-null-pointer-checks"],
+    "trigger_levels": ["-O1", "-O2"]
+  },
+  "baseline": {
+    "id": "base_deref_if",
+    "param_decl": "int *p",
+    "pre_slot": "",
+    "premise_slot": "sink_int(*p);",
+    "between_slot": "",
+    "check_slot": "if (p) { hit_then(); }",
+    "post_slot": "",
+    "rationale": "原案例最小核心行为：直接解引用读 *p 后对同一未修改指针变量执行 if (p) 判空。"
+  },
+  "slots": {
+    "actions.premise": [
+      {
+        "id": "premise_subscript_const",
+        "kind": "relax",
+        "overrides": {
+          "premise_slot": "sink_int(p[1]);"
+        },
+        "rationale": "常量偏移数组下标读取 p[1]，测试固定非零字节偏移解引用下的非空推导。"
+      },
+      {
+        "id": "premise_subscript_var",
+        "kind": "relax",
+        "overrides": {
+          "param_decl": "int *p, int idx",
+          "premise_slot": "sink_int(p[idx]);"
+        },
+        "rationale": "变量下标读取 p[idx]，测试动态偏移 *(p + idx) 在 GCC 与 Clang 下的非空推导差异。"
+      },
+      {
+        "id": "premise_member_access",
+        "kind": "relax",
+        "overrides": {
+          "param_decl": "struct Payload *p",
+          "premise_slot": "sink_int(p->f);"
+        },
+        "rationale": "结构体指针成员读取 p->f（CodeQL 中独立于 PointerDereferenceExpr），C 标准下空指针成员访存属 UB。"
+      },
+      {
+        "id": "premise_deref_write",
+        "kind": "relax",
+        "overrides": {
+          "premise_slot": "*p = 1;"
+        },
+        "rationale": "解引用左值写入 *p = 1，同样触发空指针访存 UB 假设。"
+      },
+      {
+        "id": "premise_nonnull_strlen",
+        "kind": "relax",
+        "overrides": {
+          "param_decl": "const char *p",
+          "premise_slot": "sink_int((int)strlen(p));"
+        },
+        "rationale": "传入标准库 strlen(p) 并消费返回值，头文件标注 nonnull 属性且函数内部必读取首字节。"
+      },
+      {
+        "id": "premise_nonnull_memcpy_const",
+        "kind": "relax",
+        "overrides": {
+          "param_decl": "char *p, const char *src",
+          "premise_slot": "memcpy(p, src, 4);"
+        },
+        "rationale": "常量非零长度 memcpy(p, src, 4)，编译器可内联为直接内存写或依据 nonnull 属性推导 p 非空。"
+      },
+      {
+        "id": "premise_nonnull_memcpy_var",
+        "kind": "relax",
+        "overrides": {
+          "param_decl": "char *p, const char *src, size_t n",
+          "premise_slot": "memcpy(p, src, n);"
+        },
+        "rationale": "未知运行期长度 memcpy(p, src, n)（n 可能为 0），测试编译器是否仅凭 glibc/内建 nonnull 属性删除后续判空。"
+      },
+      {
+        "id": "premise_ptr_arith",
+        "kind": "relax",
+        "overrides": {
+          "premise_slot": "sink_ptr(p + 1);"
+        },
+        "rationale": "边界探索：仅做非零偏移指针算术 p + 1 而不解引用内存，实测编译器是否据此消除后续 if (p)。"
+      },
+      {
+        "id": "premise_neg_sizeof",
+        "kind": "neg",
+        "overrides": {
+          "premise_slot": "sink_int((int)sizeof(*p));"
+        },
+        "rationale": "必要性反例：sizeof(*p) 处于未求值上下文，不产生运行期解引用 UB，后续判空必须保留。"
+      },
+      {
+        "id": "premise_neg_addrof_deref",
+        "kind": "neg",
+        "overrides": {
+          "premise_slot": "sink_ptr(&(*p));"
+        },
+        "rationale": "必要性反例：&(*p) 直接取址与解引用抵消（C99/C11 6.5.3.2 不求值 *p），后续判空必须保留。"
+      }
+    ],
+    "actions.check": [
+      {
+        "id": "check_short_circuit_and",
+        "kind": "relax",
+        "overrides": {
+          "param_decl": "int *p, int extra",
+          "check_slot": "if (p && extra) { hit_then(); }"
+        },
+        "rationale": "复合短路逻辑条件前缀中的判空子项（现有顶层 IfStmt 裸指针规则会漏报）。"
+      },
+      {
+        "id": "check_ternary_void_zero",
+        "kind": "relax",
+        "overrides": {
+          "check_slot": "sink_int((p != (void *)0) ? 1 : 0);"
+        },
+        "rationale": "三目条件运算符中与 NULL 宏展开形式 (void *)0 的不等比较。"
+      }
+    ],
+    "links.value_flow": [
+      {
+        "id": "val_mutated_outside",
+        "kind": "relax",
+        "overrides": {
+          "param_decl": "int *raw",
+          "pre_slot": "int *p = get_ptr(raw);",
+          "post_slot": "p = NULL; sink_ptr(p);"
+        },
+        "rationale": "打破现有 stable(v) 全函数零赋值限制：p 在解引用前由赋值获得，在判空后被置 NULL，仅保持区间内同值。"
+      },
+      {
+        "id": "val_local_copy_check_orig",
+        "kind": "relax",
+        "overrides": {
+          "pre_slot": "int *q = p;",
+          "premise_slot": "sink_int(*q);"
+        },
+        "rationale": "跨变量同值（正向别名）：q = p 拷贝后通过 *q 解引用，后续检查原变量 if (p)。"
+      },
+      {
+        "id": "val_local_copy_check_alias",
+        "kind": "relax",
+        "overrides": {
+          "between_slot": "int *q = p;",
+          "check_slot": "if (q) { hit_then(); }"
+        },
+        "rationale": "跨变量同值（后向别名）：通过 *p 解引用后赋给 q = p，后续检查副本 if (q)。"
+      },
+      {
+        "id": "val_void_cast_relay",
+        "kind": "relax",
+        "overrides": {
+          "param_decl": "void *a",
+          "pre_slot": "int *p = (int *)a;",
+          "check_slot": "if (a) { hit_then(); }"
+        },
+        "rationale": "跨指针类型同值：void *a 强转为 int *p 解引用后，检查原始 void *a。"
+      },
+      {
+        "id": "val_struct_field_clean",
+        "kind": "relax",
+        "overrides": {
+          "param_decl": "struct Holder *h",
+          "premise_slot": "int v = *h->p;",
+          "check_slot": "if (h->p) { hit_then(); }",
+          "post_slot": "sink_int(v);"
+        },
+        "rationale": "结构体成员载体（区间零外部调用）：先读取 int v = *h->p 再立即判空 if (h->p)，测试无外部函数潜在别名干扰时的字段同值保持。"
+      }
+    ],
+    "links.control_flow": [
+      {
+        "id": "cfg_two_branch_converge",
+        "kind": "relax",
+        "overrides": {
+          "param_decl": "struct Payload *p, int cond",
+          "premise_slot": "if (cond) { sink_int(p->f); } else { p->f = 1; }"
+        },
+        "rationale": "无单点支配的全路径覆盖：if-else 两条分支均对 p 执行非空前提操作后汇合至 if (p)。"
+      },
+      {
+        "id": "cfg_neg_single_branch_may",
+        "kind": "neg",
+        "overrides": {
+          "param_decl": "int *p, int cond",
+          "premise_slot": "if (cond) { sink_int(*p); }"
+        },
+        "rationale": "必要性反例：仅单侧分支解引用（存在路径 May-path），未解引用分支到达 if (p) 时判空不可被彻底消除。"
+      }
+    ],
+    "guards": [
+      {
+        "id": "guard_local_with_clobber",
+        "kind": "relax",
+        "overrides": {
+          "between_slot": "clobber();"
+        },
+        "rationale": "未取址局部指针变量在解引用与判空之间调用未知外部函数 clobber()，因地址未逃逸不破坏同值。"
+      },
+      {
+        "id": "guard_neg_field_with_clobber",
+        "kind": "neg",
+        "overrides": {
+          "param_decl": "struct Holder *h",
+          "premise_slot": "sink_int(*h->p);",
+          "between_slot": "clobber();",
+          "check_slot": "if (h->p) { hit_then(); }"
+        },
+        "rationale": "内存载体边界反例：结构体字段 h->p 在解引用与判空之间经历未知外部调用 clobber()，可能被别名修改，编译器必须重读并保留判空。"
+      },
+      {
+        "id": "guard_neg_reassigned_between",
+        "kind": "neg",
+        "overrides": {
+          "between_slot": "p = get_ptr(p);"
+        },
+        "rationale": "必要性反例：解引用与判空之间 p 被重新赋予未知新指针值，后续判空必须保留。"
+      },
+      {
+        "id": "guard_dual_prior_null_check",
+        "kind": "dual_guard",
+        "overrides": {
+          "pre_slot": "if (!p) { return; }"
+        },
+        "rationale": "STACK 双语义反例（对应 Jemalloc 假阳性）：解引用前已有显式合法判空保护，控制组（关闭 UB 空指针优化）与触发组均会消除后续冗余判空。"
+      }
+    ]
+  }
+}

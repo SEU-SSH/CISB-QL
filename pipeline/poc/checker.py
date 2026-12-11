@@ -127,6 +127,19 @@ def _semantic_diagnostic(case, sec_dr, sec_dlr, entity_lines):
             "check_line_insns": chk_insns,
         }
     if case == "b-8":
+        chk_info = entity_lines.get("check", {})
+        if chk_info.get("line"):
+            chk_insns = _line_attributed_insns(sec_dlr, chk_info.get("filename", ""), chk_info.get("line"))
+            cmp_insns = [x for x in chk_insns if re.search(r"\b(test[blwq]?|cmp[blwq]?)\b", x)]
+            has_chk_cmp = bool(cmp_insns)
+            return {
+                "mechanism": "retained_null_test_at_line" if has_chk_cmp else "null_test_eliminated_at_line",
+                "check_present_at_line": has_chk_cmp,
+                "check_cmp_count": len(cmp_insns),
+                "check_cmp_insns": cmp_insns,
+                "check_line_insns": chk_insns,
+                "semantic_cisb": not has_chk_cmp,
+            }
         has_test = bool(re.search(r"\btest[blwq]?\b", sec_dr))
         return {
             "mechanism": "retained_null_test" if has_test else "null_test_eliminated",
